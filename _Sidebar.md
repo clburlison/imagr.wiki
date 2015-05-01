@@ -1,4 +1,11 @@
 ### Table of Contents
 * [[Home]]
+
+### Configuration
 * [[Configuration]]
-* [[Building a NetInstall]]
+* [[Configuration Plist]]
+
+### NetInstall
+* [[Automatic Creation]]
+* [[Updating a NetInstall]]
+* [[Manual Creation]]
