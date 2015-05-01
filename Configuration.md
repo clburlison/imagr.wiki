@@ -16,3 +16,5 @@ Sample ``com.grahamgilbert.Imagr.plist``:
 </dict>
 </plist>
 ```
+
+The contents of the ``imagr_config.plist`` can be found [here](#Configuration-plist).
