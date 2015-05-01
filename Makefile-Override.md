@@ -5,6 +5,7 @@ The included [``Makefile``](https://github.com/grahamgilbert/imagr/blob/master/M
 * ``APP`` - The path to your OS X installer.
 * ``OUTPUT`` - The output path of your NBI file.
 * ``NBI`` - The output name of your NBI file.
+* ``ARGS`` - Arguments passed to AutoNBI during build. For a full list of available arguments visit [AutoNBI project page](https://bitbucket.org/bruienne/autonbi/src/).
 
 ```
 # Defaults
@@ -12,6 +13,7 @@ URL="http://192.168.178.135/imagr_config.plist"
 APP="/Applications/Install OS X Yosemite.app"
 OUTPUT=~/Desktop
 NBI="Imagr"
+ARGS="-e -p"
 ```
 
 Sample ``config.mk``:
@@ -21,4 +23,5 @@ URL="http://10.10.0.134/imagr_config.plist"
 APP="/Applications/Install OS X Mavericks.app"
 OUTPUT="/Volumes/data/temp"
 NBI="MavImagr"
+ARGS="-e -p -r" # Enable Netboot set, include python, include ruby
 ```
