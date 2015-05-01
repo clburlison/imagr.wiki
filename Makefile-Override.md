@@ -5,7 +5,7 @@ The included [``Makefile``](https://github.com/grahamgilbert/imagr/blob/master/M
 * ``APP`` - The path to your OS X installer.
 * ``OUTPUT`` - The output path of your NBI file.
 * ``NBI`` - The output name of your NBI file.
-* ``ARGS`` - Arguments passed to AutoNBI during build. For a full list of available arguments visit [AutoNBI project page](https://bitbucket.org/bruienne/autonbi/src/).
+* ``ARGS`` - Arguments passed to AutoNBI. Make sure and include ``-p`` at minimum as python is needed for Imagr. For a full list of available arguments visit [AutoNBI project page](https://bitbucket.org/bruienne/autonbi/src/).
 
 ```
 # Defaults
