@@ -12,8 +12,15 @@ You can change these default variables in a [``config.mk``](Makefile-Override) o
 **Command Line Argument Examples:**
 
 ```
+# Build a Netboot set with the default settings
 $ make nbi
+
+# Set a custom URL
 $ make nbi URL="http://my_server/imagr_config.plist"
+
+# Set a custom URL and output path
 $ make nbi URL="http://my_server/imagr_config.plist" OUTPUT=~/Documents
+
+# Set a custom URL, output path, application installer, and NetBoot name
 $ make nbi URL="http://my_server/imagr_config.plist" APP="/Applications/Install OS X Mavericks.app" OUTPUT=/Volumes/data/temp/ NBI="myImagr"
 ```
