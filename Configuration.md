@@ -17,4 +17,4 @@ Sample ``com.grahamgilbert.Imagr.plist``:
 </plist>
 ```
 
-The contents of the ``imagr_config.plist`` can be found [here](#Configuration-plist).
+The contents of the ``imagr_config.plist`` can be found [here](Configuration-plist).
