@@ -1,4 +1,4 @@
 ### Table of Contents
-* [Getting Started](Home)
+* [[Home]]
 * [[Configuration]]
 * [[Building a NetInstall]]
