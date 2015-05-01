@@ -1,5 +1,6 @@
 ### Table of Contents
 * [[Home]]
+* [[Getting Started]]
 
 ### Configuration
 * [[Configuration]]
@@ -7,5 +8,6 @@
 
 ### NetInstall
 * [[Automatic Creation]]
-* [[Updating a NetInstall]]
+* [[Makefile Override]]
 * [[Manual Creation]]
+* [[Updating a NetInstall]]
