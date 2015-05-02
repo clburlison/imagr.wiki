@@ -4,7 +4,8 @@
 
 ### Configuration
 * [[Configuration]]
-* [[Configuration Plist]]
+  * [[App Config]]
+  * [[Workflow Config]]
 
 ### NetInstall
 * [[Automatic Creation]]
