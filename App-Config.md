@@ -17,4 +17,4 @@ Sample ``com.grahamgilbert.Imagr.plist``:
 </plist>
 ```
 
-The contents of the ``imagr_config.plist`` can be found [here](Configuration-plist).
+The contents of the workflow configuration, ``imagr_config.plist``, can be found [here](Workflow-Config).
