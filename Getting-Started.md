@@ -1,1 +1,10 @@
-placeholder
+A functional Imagr setup requires three main components: a web server, netboot server, and a python enabled netboot set. The proper setup of the web and netboot server will be left up to the reader.
+
+### Web server
+Any web server will work but for production purposes make sure you have a stable connection that can handle the load. Your web server will handle the distribution of packages and images, as such most of the traffic will come from this component. Currently, traffic needs to be using the HTTP application protocol.
+
+### Netboot server
+This can component can be ran on a Mac using Apple's [Server](https://itunes.apple.com/us/app/os-x-server/id883878097) app, JAMF's [NetSUS](https://jamfnation.jamfsoftware.com/viewProduct.html?id=180&view=info) utility, or via Pepijn's [BSDPy](https://bitbucket.org/bruienne/bsdpy). 
+
+### NetBoot Set
+The NetBoot set is the main component that allows Imagr to function. The recommended solution to creating a python enabled NetBoot environment for Imagr is to use AutoNBI. A guide specific to the creation of such a set can be found [here](Automatic-Creation).
