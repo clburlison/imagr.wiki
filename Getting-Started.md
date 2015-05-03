@@ -8,3 +8,6 @@ This can component can be ran on a Mac using Apple's [Server](https://itunes.app
 
 ### NetBoot Set
 The NetBoot set is the main component that allows Imagr to function. The recommended solution to creating a python enabled NetBoot environment for Imagr is to use AutoNBI. A guide specific to the creation of such a set can be found [here](Automatic-Creation).
+
+### Other components
+Other requirements to using Imagr is an image you wish to restore to clients. The image is deployed using ASR over HTTP. An image that is produced by [AutoDMG](https://github.com/MagerValp/AutoDMG) will work perfectly. You might optionally wish to install packages and even scripts. 
