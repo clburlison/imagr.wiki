@@ -1,4 +1,4 @@
-Imagr gets its configuration from a plist that is accessible over HTTP. This URL is configured in a plist that will be looked for in the following locations (from top to bottom) - the key is ``serverurl``:
+Imagr gets its workflows from a plist that is accessible over HTTP. To locate the workflow config plist the ``serverurl`` key needs to be set in your application config. This URL will be looked for in the following locations (from top to bottom):
 
 * ``~/Library/Preferences/com.grahamgilbert.Imagr.plist``
 * ``/Library/Preferences/com.grahamgilbert.Imagr.plist``
