@@ -1,4 +1,73 @@
-Located at the end of your ``serverurl`` is a configuration plist that holds workflows and settings. This plist can be named anything but needs to match your ``serverurl`` key from ``com.grahamgilbert.Imagr.plist``. The majority of the options should be obvious.
+Located at the end of your ``serverurl`` is a configuration plist that holds workflows and settings. This plist can be named anything but needs to match your ``serverurl`` key from ``com.grahamgilbert.Imagr.plist``. The majority of the options should be obvious (sample located below).
+
+#### Password
+
+The password is a SHA hash - designed to stop customers from accidentally imaging their computers, not to keep the crown jewels safe! To generate one:
+
+```
+$ python -c 'import hashlib; print hashlib.sha512("YOURPASSWORDHERE").hexdigest()'
+```
+
+#### Restart Action
+
+Each workflow can have a ``restart_action`` defined. If no ``restart_action`` is specified, Imagr will fall back to the default of ``none``.
+
+* ``restart``: Once the workflow is completed, Imagr will restart to the target volume.
+* ``shutdown``: Once the workflow is completed, Imagr will set the startup disk to the target volume and shut the Mac down.
+* ``none``: Once the workflow is completed, Imagr will present a dialog asking if the Mac should be shut down, restarted or if another workflow should be run.
+
+``` xml
+<key>restart_action</key>
+<string>restart</string>
+```
+
+#### Startup Disk
+
+By default, Imagr will bless the target volume to set it as the startup volume. This is usually desirable, but in some cases you will want to not do this (for example, when using [createOSXinstallPkg](https://github.com/munki/createOSXinstallPkg)). To avoid this, use the following in your workflow:
+
+``` xml
+<key>bless_target</key>
+<false/>
+```
+
+#### Packages
+
+Packages can either be installed at first boot (the default) or pre first boot by using the following in the component in the configuration plist:
+
+``` xml
+<dict>
+    <key>type</key>
+    <string>package</string>
+    <key>url</key>
+    <string>http://192.168.178.135/MunkiTools.pkg</string>
+    <key>pre_first_boot</key>
+    <true/>
+</dict>
+```
+
+#### Scripts
+
+Scripts can either be run at first boot (the default) or pre first boot by using the following in the component in the configuration plist:
+
+``` xml
+<dict>
+    <key>type</key>
+    <string>script</string>
+    <key>content</key>
+    <string>#!/bin/bash
+/usr/bin/touch "{{target_volume}}/some_file"</string>
+    <key>pre_first_boot</key>
+    <true/>
+</dict>
+```
+
+Any non-xml safe characters will need to be encoded. The following variables are available for usage in scripts:
+* ``{{target_volume}}`` - used to refer to the target volume
+* ``{{serial_number}}`` - access to the machine's serial number
+* ``{{machine_model}}`` - access to the machine's model
+
+
+---
 
 Sample ``imagr_config.plist``:
 
@@ -56,34 +125,4 @@ echo "{{target_volume}}"
   </array>
 </dict>
 </plist>
-```
-
-#### Password
-
-The password is a SHA hash - designed to stop customers from accidentally imaging their computers, not to keep the crown jewels safe! To generate one:
-
-```
-$ python -c 'import hashlib; print hashlib.sha512("YOURPASSWORDHERE").hexdigest()'
-```
-
-#### Restart Action
-
-Each workflow can have a ``restart_action`` defined. If no ``restart_action`` is specified, Imagr will fall back to the default of ``none``.
-
-* ``restart``: Once the workflow is completed, Imagr will restart to the target volume.
-* ``shutdown``: Once the workflow is completed, Imagr will set the startup disk to the target volume and shut the Mac down.
-* ``none``: Once the workflow is completed, Imagr will present a dialog asking if the Mac should be shut down, restarted or if another workflow should be run.
-
-``` xml
-<key>restart_action</key>
-<string>restart</string>
-```
-
-#### Startup Disk
-
-By default, Imagr will bless the target volume to set it as the startup volume. This is usually desirable, but in some cases you will want to not do this (for example, when using [createOSXinstallPkg](https://github.com/munki/createOSXinstallPkg)). To avoid this, use the following in your workflow:
-
-``` xml
-<key>bless_target</key>
-<false/>
 ```
