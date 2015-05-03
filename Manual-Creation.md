@@ -42,7 +42,7 @@ Basic instructions for creating this NetInstall manually are located below. Xcod
 	$ cp -r ./build/Release/Imagr.app ./Packages
 	```
 
-1. Create your [``com.grahamgilbert.Imagr.plist``](Configuration) file inside of the Packages directory.
+1. Create your [``com.grahamgilbert.Imagr.plist``](App-Config) file inside of the Packages directory.
 
 1. Verify your directory structure looks correct.
 
@@ -65,7 +65,7 @@ Basic instructions for creating this NetInstall manually are located below. Xcod
 1. Build your image. Make sure and change your Installer path to a valid OS X installer. For more details on AutoNBI visit the project [README](https://bitbucket.org/bruienne/autonbi/src).
 
 	```
-	$ sudo ./AutoNBI.py -e -p -s /Applications/Install\ OS\ X\ Yosemite.app -f Packages -d ~/Desktop -n Imagr
+	$ sudo ./AutoNBI.py -e -p -s "/Applications/Install OS X Yosemite.app" -f Packages -d ~/Desktop -n Imagr
 	```
 
 	This process will take a few minutes to build the environment.
