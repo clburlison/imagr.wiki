@@ -1,4 +1,4 @@
-With new releases of Imagr you will want to update the ``Imagr.app`` on your Netboot set. One of the features of AutoNBI is the ability to update your "Packages" directory containing your ``configuration plist``, ``rc.imaging`` file, and ``Imagr.app`` without having to rebuild your entire NetInstall. 
+With new releases of Imagr you will want to update the ``Imagr.app`` on your Netboot set. One of the features of AutoNBI is the ability to update your "Packages" directory containing your ``application config plist``, ``rc.imaging`` file, and ``Imagr.app`` without having to rebuild your entire NetInstall. 
 
 Run the following command to update:
 
@@ -12,7 +12,7 @@ _Note:_ The update workflow uses the ``OUTPUT`` and ``NBI`` variables from the i
 
 It will be necessary to update your Netboot set when either of the following are true:
 * When a new version of Imagr is [released](https://github.com/grahamgilbert/imagr/releases)
-* Your configuration plist has moved (new server, new file name, http to https, etc)
+* Your application config plist has been modified (new server, new file name, http to https, etc)
 
 ### Don't update
 
