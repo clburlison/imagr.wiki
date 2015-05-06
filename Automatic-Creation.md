@@ -12,6 +12,10 @@ You can change these default variables in a [``config.mk``](Makefile-Override) o
 **Command Line Argument Examples:**
 
 ```
+# You need a copy of the Makefile, so clone the git repo
+$ git clone https://github.com/grahamgilbert/imagr
+$ cd imagr
+
 # Build a Netboot set with the default settings
 $ make nbi
 
