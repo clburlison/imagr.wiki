@@ -1,6 +1,6 @@
 The included [``Makefile``](https://github.com/grahamgilbert/imagr/blob/master/Makefile) makes the process of creating a NetInstall near painless. You will need Xcode 6.0 or later installed. We currently have a few defaults that you might wish to override.
 
-```
+``` bash
 URL="http://192.168.178.135/imagr_config.plist"
 APP="/Applications/Install OS X Yosemite.app"
 OUTPUT=~/Desktop
@@ -11,7 +11,7 @@ You can change these default variables in a [``config.mk``](Makefile-Override) o
 
 **Command Line Argument Examples:**
 
-```
+``` bash
 # You need a copy of the Makefile, so clone the git repo
 $ git clone https://github.com/grahamgilbert/imagr
 $ cd imagr
