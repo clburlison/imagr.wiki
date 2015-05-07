@@ -27,4 +27,7 @@ $ make nbi URL="http://my_server/imagr_config.plist" OUTPUT=~/Documents
 
 # Set a custom URL, output path, application installer, and NetBoot name
 $ make nbi URL="http://my_server/imagr_config.plist" APP="/Applications/Install OS X Mavericks.app" OUTPUT=/Volumes/data/temp/ NBI="myImagr"
+
+# Live on the edge - use the current development code rather than the release version
+$ make nbi URL="http://my_server/imagr_config.plist" BUILD=Testing
 ```
