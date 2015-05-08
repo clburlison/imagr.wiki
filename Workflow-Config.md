@@ -32,7 +32,7 @@ By default, Imagr will bless the target volume to set it as the startup volume. 
 
 #### Packages
 
-Packages can either be installed at first boot (the default) or pre first boot by using the following in the component in the configuration plist:
+Packages can be installed at first boot (the default -- ``<true/>``) or during a Imagr workflow run. Modify the ``first_boot`` key to install packages during the Imagr runtime:
 
 ``` xml
 <dict>
@@ -47,7 +47,7 @@ Packages can either be installed at first boot (the default) or pre first boot b
 
 #### Scripts
 
-Scripts can either be run at first boot (the default) or pre first boot by using the following in the component in the configuration plist:
+Scripts can be executed at first boot (the default -- ``<true/>``) or during a Imagr workflow run. Modify the ``first_boot`` key to run scripts during the Imagr runtime:
 
 ``` xml
 <dict>
