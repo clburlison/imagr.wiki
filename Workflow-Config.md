@@ -56,8 +56,8 @@ Scripts can either be run at first boot (the default) or pre first boot by using
     <key>content</key>
     <string>#!/bin/bash
 /usr/bin/touch "{{target_volume}}/some_file"</string>
-    <key>pre_first_boot</key>
-    <true/>
+    <key>first_boot</key>
+    <false/>
 </dict>
 ```
 
