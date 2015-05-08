@@ -5,9 +5,10 @@ The included [``Makefile``](https://github.com/grahamgilbert/imagr/blob/master/M
 * ``APP`` - The path to your OS X installer.
 * ``OUTPUT`` - The output path of your NBI file.
 * ``NBI`` - The output name of your NBI file.
+* ``AUTONBIURL`` - The URL where AutoNBI can be found. Override this if you want to use a different version of AutoNBI.
+* ``FOUNDATIONPLISTURL`` - The URL where FoundationPlist can be found. Override this if you want to use a different version of FoundationPlist.
 * ``ARGS`` - Arguments passed to AutoNBI. Make sure and include ``-p`` at minimum as python is needed for Imagr. For a full list of available arguments visit [AutoNBI project page](https://bitbucket.org/bruienne/autonbi/src/).
-* ``BUILD`` - Variable to use the latest Github [release](https://github.com/grahamgilbert/imagr/releases) for building a Netboot set or local developmental code.   
-Options: _Release_ OR _Testing_
+* ``BUILD`` - Variable to use the latest Github [release](https://github.com/grahamgilbert/imagr/releases) for building a Netboot set or local developmental code. Options: ``Release`` OR ``Testing``.
 
 ``` bash
 # Defaults
@@ -15,6 +16,8 @@ URL="http://192.168.178.135/imagr_config.plist"
 APP="/Applications/Install OS X Yosemite.app"
 OUTPUT=~/Desktop
 NBI="Imagr"
+AUTONBIURL=https://bitbucket.org/bruienne/autonbi/raw/master/AutoNBI.py
+FOUNDATIONPLISTURL=https://raw.githubusercontent.com/munki/munki/master/code/client/munkilib/FoundationPlist.py
 ARGS=-e -p
 BUILD=Release
 ```
