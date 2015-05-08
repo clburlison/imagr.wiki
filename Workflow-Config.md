@@ -40,8 +40,8 @@ Packages can either be installed at first boot (the default) or pre first boot b
     <string>package</string>
     <key>url</key>
     <string>http://192.168.178.135/MunkiTools.pkg</string>
-    <key>pre_first_boot</key>
-    <true/>
+    <key>first_boot</key>
+    <false/>
 </dict>
 ```
 
