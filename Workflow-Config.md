@@ -30,6 +30,19 @@ By default, Imagr will bless the target volume to set it as the startup volume. 
 <false/>
 ```
 
+#### Disk Images
+
+Disk Images are mounted over HTTP & then ASR'd to the target volume.
+
+``` xml
+<dict>
+    <key>type</key>
+    <string>image</string>
+    <key>url</key>
+    <string>http://192.168.178.135/osx_custom_150410-10.10.3-14D131.hfs.dmg</string>
+</dict>
+```
+
 #### Packages
 
 Packages can be installed at first boot (the default -- ``<true/>``) or during a Imagr workflow run. Modify the ``first_boot`` key to install packages during the Imagr runtime:
