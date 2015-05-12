@@ -45,6 +45,41 @@ Packages can be installed at first boot (the default -- ``<true/>``) or during a
 </dict>
 ```
 
+#### Computer Name
+
+You can choose to set the name of your target machine in Imagr.
+
+``` xml
+<dict>
+    <key>type</key>
+    <string>computer_name</string>
+</dict>
+```
+
+If you want to use the Mac's serial number as the default:
+
+``` xml
+<dict>
+    <key>type</key>
+    <string>computer_name</string>
+    <key>use_serial</key>
+    <true/>
+</dict>
+```
+
+And if you want to use the Mac's serial and not allow to override:
+
+``` xml
+<dict>
+    <key>type</key>
+    <string>computer_name</string>
+    <key>use_serial</key>
+    <true/>
+    <key>auto</key>
+    <true/>
+</dict>
+```
+
 #### Scripts
 
 Scripts can be executed at first boot (the default -- ``<true/>``) or during a Imagr workflow run. Modify the ``first_boot`` key to run scripts during the Imagr runtime:
