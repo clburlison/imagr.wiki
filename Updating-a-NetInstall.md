@@ -6,13 +6,14 @@ Run the following command to update:
 $ make update
 ```
 
-_Note:_ The update workflow uses the ``OUTPUT`` and ``NBI`` variables from the included [Makefile](https://github.com/grahamgilbert/imagr/blob/master/Makefile). You are able to override these in a [config.mk]() file.
+_Note:_ The update workflow uses the ``OUTPUT`` and ``NBI`` variables from the included [Makefile](https://github.com/grahamgilbert/imagr/blob/master/Makefile). You are able to override these in a [config.mk](Makefile-Override) file.
 
 ### When to update
 
-It will be necessary to update your Netboot set when either of the following are true:
-* When a new version of Imagr is [released](https://github.com/grahamgilbert/imagr/releases)
+It will be necessary to update your Netboot set when any of the following are true:
+* When a new version of Imagr is [released](https://github.com/grahamgilbert/imagr/releases) or when testing development code
 * Your application config plist has been modified (new server, new file name, http to https, etc)
+* A new feature to AutoNBI is added that you would like to utilize 
 
 ### Don't update
 
