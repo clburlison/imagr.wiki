@@ -1,3 +1,11 @@
+## tl;dr (or, I just want an NBI)
+
+* Step 1: Make a [configuration plist](Workflow-Config)
+* Step 2: Download the [latest release](https://github.com/grahamgilbert/imagr/releases)
+* Step 3: Copy the ``Tools`` directory to your computer somewhere
+* Step 4: ``cd where/you/copied/Tools``
+* Step 5: ``make nbi URL="http://my_server/imagr_config.plist"``
+
 The included [``Makefile``](https://github.com/grahamgilbert/imagr/blob/master/Makefile) makes the process of creating a NetInstall near painless. You will need Xcode 6.0 or later installed. We currently have a few defaults that you might wish to override. By default, your configuration plist will be [validated](Workflow-Config#configuration-plist-validation). It's recommended you do this, but it can be disabled (see below on overriding defaults).
 
 ``` bash
