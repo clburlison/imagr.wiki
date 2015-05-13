@@ -1,5 +1,18 @@
 Taking inspiration from DeployStudio, Imagr supports multiple workflows - these workflows currently consist of an image and optionally packages and scripts. The ``serverurl`` key points to your workflow configuration, referenced in the documentation as ``imagr_config.plist``. This plist can be named anything but needs to match your ``serverurl`` key from ``com.grahamgilbert.Imagr.plist``. The majority of the options should be obvious (sample located below).
 
+#### Configuration Plist Validation
+
+There is a validation tool included with the git checkout and with the release DMG. You should use it to perform some basic checks on your configuration before running Imagr. You can either use a local file path or a URL.
+
+```
+# Using a local file
+$ ./validateplist ~/Desktop/imagr_config.plist
+
+# Using a URL
+$ ./validateplist http://192.168.33.10/imagr_config.plist
+```
+
+
 #### Password
 
 The password is a SHA hash - designed to stop customers from accidentally imaging their computers, not to keep the crown jewels safe! To generate one:
