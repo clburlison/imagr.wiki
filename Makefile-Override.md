@@ -18,7 +18,7 @@ OUTPUT=~/Desktop
 NBI="Imagr"
 AUTONBIURL=https://bitbucket.org/bruienne/autonbi/raw/master/AutoNBI.py
 FOUNDATIONPLISTURL=https://raw.githubusercontent.com/munki/munki/master/code/client/munkilib/FoundationPlist.py
-ARGS=-e -p
+ARGS= --enable-nbi --add-python
 BUILD=Release
 ```
 
@@ -29,6 +29,6 @@ URL="http://10.10.0.134/imagr_config.plist"
 APP="/Applications/Install OS X Mavericks.app"
 OUTPUT="/Volumes/data/temp"
 NBI="MavImagr"
-ARGS="-e -p -r" # Enable Netboot set, include python, include ruby
+ARGS="--enable-nbi --add-python --add-ruby" # Enable Netboot set, include python, include ruby
 BUILD=Testing
 ```
