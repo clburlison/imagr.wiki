@@ -32,7 +32,7 @@ You can change these default variables in a [``config.mk``](Makefile-Override) o
 $ git clone https://github.com/grahamgilbert/imagr
 $ cd imagr
 
-# Build a Netboot set with the default settings
+# Build a NetInstall set with the default settings
 $ make nbi
 
 # Set a custom URL
@@ -41,7 +41,7 @@ $ make nbi URL="http://my_server/imagr_config.plist"
 # Set a custom URL and output path
 $ make nbi URL="http://my_server/imagr_config.plist" OUTPUT=~/Documents
 
-# Set a custom URL, output path, application installer, and NetBoot name
+# Set a custom URL, output path, application installer, and NetInstall name
 $ make nbi URL="http://my_server/imagr_config.plist" APP="/Applications/Install OS X Mavericks.app" OUTPUT=/Volumes/data/temp/ NBI="myImagr"
 
 # Live on the edge - use the current development code rather than the release version
