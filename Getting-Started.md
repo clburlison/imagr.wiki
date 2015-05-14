@@ -7,7 +7,7 @@ Any web server will work but for production purposes make sure you have a stable
 This component can be ran on a Mac using Apple's [Server](https://itunes.apple.com/us/app/os-x-server/id883878097) app, JAMF's [NetSUS](https://jamfnation.jamfsoftware.com/viewProduct.html?id=180&view=info) utility, or via Pepijn's [BSDPy](https://bitbucket.org/bruienne/bsdpy). 
 
 ### NetBoot Set
-The NetBoot set is the main component that allows Imagr to function. The recommended solution to create a NetBoot environment for Imagr is to use AutoNBI. A guide specific to the creation of such a set can be found [here](Automatic-Creation).
+The NetBoot set is the main component that allows Imagr to function. The recommended solution to create a NetInstall environment for Imagr is to use AutoNBI. A guide specific to the creation of such a set can be found [here](Automatic-Creation).
 
 ### Other components
 Other requirements to using Imagr is an image you wish to restore to clients. The image is deployed using ASR over HTTP. An image that is produced by [AutoDMG](https://github.com/MagerValp/AutoDMG) will work perfectly. You might optionally wish to install packages and even scripts. 
