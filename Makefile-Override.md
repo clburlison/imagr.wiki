@@ -9,6 +9,8 @@ The included [``Makefile``](https://github.com/grahamgilbert/imagr/blob/master/M
 * ``FOUNDATIONPLISTURL`` - The URL where FoundationPlist can be found. Override this if you want to use a different version of FoundationPlist.
 * ``ARGS`` - Arguments passed to AutoNBI. Make sure and include ``-p`` at minimum as python is needed for Imagr. For a full list of available arguments visit [AutoNBI project page](https://bitbucket.org/bruienne/autonbi/src/).
 * ``BUILD`` - Variable to use the latest Github [release](https://github.com/grahamgilbert/imagr/releases) for building a Netboot set or local developmental code. Options: ``Release`` OR ``Testing``.
+* ``VALIDATE`` - Validates your Imagr Configuration plist for formatting issues.
+* ``INDEX`` - Configures NBImageInfo.plist with an Index value. Override this if you already have hosted NBIs.
 
 ``` bash
 # Defaults
@@ -33,4 +35,5 @@ OUTPUT="/Volumes/data/temp"
 NBI="MavImagr"
 ARGS="--enable-nbi --add-python --add-ruby" # Enable Netboot set, include python, include ruby
 BUILD=Testing
+INDEX="5555"
 ```
