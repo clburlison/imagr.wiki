@@ -12,3 +12,8 @@
 * [[Makefile Override]]
 * [[Manual Creation]]
 * [[Updating a NetInstall]]
+
+### Further Resources
+* [[Admin-Provided-Scripts]]
+* [[DeployStudio-Alternative-Scripts]]
+* [[External-Resources]]
