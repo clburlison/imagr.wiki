@@ -14,6 +14,6 @@
 * [[Updating a NetInstall]]
 
 ### Further Resources
-* [[Admin Provided Scripts]]
+* [[Community Provided Scripts]]
 * [[DeployStudio Alternative Scripts]]
 * [[External Resources]]
