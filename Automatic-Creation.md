@@ -8,7 +8,7 @@
 
 ## I have a bit more time
 
-The included [``Makefile``](https://github.com/grahamgilbert/imagr/blob/master/Makefile) makes the process of creating a NetInstall near painless. You will need Xcode 6.0 or later installed if you want to build the development version. We currently have a few defaults that you might wish to override. By default, your configuration plist will be [validated](Workflow-Config#configuration-plist-validation). It's recommended you do this, but it can be disabled (see below on overriding defaults).
+The included [Makefile](https://github.com/grahamgilbert/imagr/blob/master/Makefile) makes the process of creating a NetInstall near painless. You will need Xcode 6.0 or later installed if you want to build the development version. We currently have a few defaults that you might wish to override. By default, your configuration plist will be [validated](Workflow-Config#configuration-plist-validation). It's recommended you do this, but it can be disabled (see below on overriding defaults).
 
 ``` bash
 URL="http://192.168.178.135/imagr_config.plist"
@@ -23,7 +23,7 @@ INDEX="5001"
 VALIDATE=True
 ```
 
-You can change these default variables in a [``config.mk``](Makefile-Override) or via command line arguments. [Make](http://www.gnu.org/software/make/) is very particular to quotation marks so please pay attention to the examples!
+You can change these default variables in a [config.mk](Makefile-Override) or via command line arguments. [Make](http://www.gnu.org/software/make/) is very particular to quotation marks so please pay attention to the examples!
 
 **Command Line Argument Examples:**
 
