@@ -127,6 +127,56 @@ Any non-xml safe characters will need to be encoded. The following variables are
 * ``{{serial_number}}`` - access to the machine's serial number
 * ``{{machine_model}}`` - access to the machine's model
 
+#### Erase Volume 
+
+The target volume can be erased beforehand. You can optionally assign a new name (default -- ``Macintosh HD``) and format the target volume (default -- ``Journaled HFS+``):
+
+```xml
+<dict>
+    <key>type</key>
+    <string>eraseVolume</string>
+    <key>name</key>
+    <string>My Volume Name</string>
+    <key>format</key>
+    <string>Journaled HFS+</string>
+</dict>
+```
+
+_Note that this is not necessary to do before Image tasks. The Image component will erase the drive as part of the restore process._
+
+#### Partition
+
+The target parent disk of the target volume can be repartitioned with a new set of volumes. A partition map choice must be specified (``GPTFormat``, ``APMFormat``, or ``MBRFormat``). The partitions are specified as a list of ``format``, ``name``, and ``size`` triplets.  Additionally, one and only one partition must be chosen as a ``target``, which will be used as the target volume for future tasks in the workflow:
+
+```xml
+<dict>
+    <key>type</key>
+    <string>partition</string>
+    <key>map</key>
+    <string>GPTFormat</string>
+    <key>partitions</key>
+    <array>
+        <dict>
+            <key>format_type</key>
+            <string>Journaled HFS+</string>
+            <key>name</key>
+            <string>First</string>
+            <key>size</key>
+            <string>50%</string>
+            <key>target</key>
+            <true/>
+        </dict>
+        <dict>
+            <key>format_type</key>
+            <string>Journaled HFS+</string>
+            <key>name</key>
+            <string>Second</string>
+            <key>size</key>
+            <string>50%</string>
+        </dict>
+    </array>
+</dict>
+```
 
 ---
 
