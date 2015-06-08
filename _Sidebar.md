@@ -6,6 +6,7 @@
 * [[Configuration]]
   * [[App Config]]
   * [[Workflow Config]]
+  * [[Reporting]]
 
 ### NetInstall
 * [[Automatic Creation]]
