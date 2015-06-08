@@ -73,7 +73,7 @@ Packages can be installed at first boot (the default -- ``<true/>``) or during a
 
 #### Computer Name
 
-You can choose to set the name of your target machine in Imagr. Using the below component will result in a text field being displayed in which your desired name can be set.  Imagr will attempt to read an existing HostName from the mounted volume, and if it exists the computer name field will be pre-populated with this value.
+You can choose to set the name of your target machine in Imagr. Using the below component will result in a text field being displayed in which your desired name can be set.  If no other modifiers are used, existing HostName of the mounted volume will be the default (blank if none exists)
 
 ``` xml
 <dict>
@@ -82,7 +82,7 @@ You can choose to set the name of your target machine in Imagr. Using the below 
 </dict>
 ```
 
-If you want to use the Mac's serial number as the default:
+Adding the use_serial key will use the Mac's serial number as the default:
 
 ``` xml
 <dict>
