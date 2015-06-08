@@ -18,3 +18,5 @@ Sample ``com.grahamgilbert.Imagr.plist``:
 ```
 
 The contents of the workflow configuration, ``imagr_config.plist``, can be found [here](Workflow-Config).
+
+To configure a reporting server, see the [[Reporting]] section.
