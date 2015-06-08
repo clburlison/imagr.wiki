@@ -73,7 +73,7 @@ Packages can be installed at first boot (the default -- ``<true/>``) or during a
 
 #### Computer Name
 
-You can choose to set the name of your target machine in Imagr. Using the below component will result in a text field being displayed in which your desired name can be set.
+You can choose to set the name of your target machine in Imagr. Using the below component will result in a text field being displayed in which your desired name can be set.  Imagr will attempt to read an existing HostName from the mounted volume, and if it exists the computer name field will be pre-populated with this value.
 
 ``` xml
 <dict>
