@@ -82,7 +82,7 @@ You can choose to set the name of your target machine in Imagr. Using the below 
 </dict>
 ```
 
-Adding the use_serial key will use the Mac's serial number as the default:
+Adding the ``use_serial`` key will use the Mac's serial number as the default:
 
 ``` xml
 <dict>
