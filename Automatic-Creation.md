@@ -12,6 +12,7 @@ The included [Makefile](https://github.com/grahamgilbert/imagr/blob/master/Makef
 
 ``` bash
 URL="http://192.168.178.135/imagr_config.plist"
+REPORTURL=none
 APP="/Applications/Install OS X Yosemite.app"
 OUTPUT=~/Desktop
 NBI="Imagr"
@@ -37,6 +38,9 @@ $ make nbi
 
 # Set a custom URL
 $ make nbi URL="http://my_server/imagr_config.plist"
+
+# Set a custom URL and a report URL
+$ make nbi URL="http://my_server/imagr_config.plist" REPORTURL="http://192.123.456.789/report"
 
 # Set a custom URL and output path
 $ make nbi URL="http://my_server/imagr_config.plist" OUTPUT=~/Documents
