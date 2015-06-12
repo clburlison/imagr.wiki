@@ -98,9 +98,8 @@ Packages can be installed at first boot (the default -- ```<true/>```) or during
 ```
 
 #### Partitioning
-```
-This is a placeholder.
-```
+
+Partitioning is built into Imagr. See [[Workflow Config#partition]]
 
 #### Periodic NetBoot
 ```
