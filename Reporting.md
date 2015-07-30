@@ -1,4 +1,4 @@
-Imagr can now send report information over HTTP via a POST request (there isn't currently an app released that will handle these reports - you're on your own to handle these).
+Imagr can now send report information over HTTP via a POST request (for an example application to handle these reports, see [imagr_server](https://github.com/grahamgilbert/imagr_server)).
 
 To enable the reporting functionality, set the URL Imagr should send it's data to in the [configuration plist](App-Config) using the ``reporturl`` key.
 
