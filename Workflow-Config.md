@@ -107,7 +107,9 @@ Adding the ``auto`` key will use the default name (either existing or serial) wi
 
 #### Scripts
 
-Scripts can be executed at first boot (the default -- ``<true/>``) or during a Imagr workflow run. Modify the ``first_boot`` key to run scripts during the Imagr runtime:
+Scripts can be utilized with Imagr two ways: 
+
+**Method 1: Embed Script** 
 
 ``` xml
 <dict>
@@ -125,6 +127,19 @@ Any non-xml safe characters will need to be encoded. The following variables are
 * ``{{target_volume}}`` - used to refer to the target volume
 * ``{{serial_number}}`` - access to the machine's serial number
 * ``{{machine_model}}`` - access to the machine's model
+
+**Method 2: Script Url** - _**Currently only in development code base_
+
+``` xml
+<dict>
+    <key>type</key>
+    <string>script</string>
+    <key>url</key>
+    <string>http://192.168.178.135/some_script.sh</string>
+</dict>
+```
+
+Note both methods support the ``first_boot`` key which allows scripts to be executed at first boot (the default -- ``<true/>``) or during a Imagr workflow run. Changing the ``first_boot`` key to false will run scripts during the Imagr runtime. See above for examples.
 
 #### Erase Volume 
 
