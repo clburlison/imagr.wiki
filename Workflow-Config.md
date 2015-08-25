@@ -43,6 +43,15 @@ By default, Imagr will bless the target volume to set it as the startup volume. 
 <false/>
 ```
 
+#### Hidden
+
+By default, all workflows are included in the dropdown. If you have workflows that are only to be used within another workflow as an included workflow component, you should make them as hidden. Defaults to ``false``. (This is currently only in the development version of Imagr)
+
+``` xml
+<key>hidden</key>
+<true />
+```
+
 #### Disk Images
 
 Disk Images are mounted over HTTP & then restored via Apple Software Restore (ASR) to the target volume, as such any images added will need to be scanned for restore beforehand.
