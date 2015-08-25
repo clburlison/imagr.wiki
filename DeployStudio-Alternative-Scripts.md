@@ -22,11 +22,6 @@ This is a placeholder.
 This is a placeholder.
 ```
 
-#### Disk Image
-```
-Imagr is for deployment only.
-```
-
 #### File Copy
 ```
 This is a placeholder.
@@ -82,20 +77,8 @@ This is a placeholder.
 ```
 
 #### Packages
-###### Imagr has this functionality built-in.
 
-Packages can be installed at first boot (the default -- ```<true/>```) or during a Imagr workflow run. Modify the ```first_boot``` key to install packages during the Imagr runtime:
-
-``` xml
-<dict>
-    <key>type</key>
-    <string>package</string>
-    <key>url</key>
-    <string>http://$IPADDRESS/$PackageName.pkg</string>
-    <key>first_boot</key>
-    <false/>
-</dict>
-```
+Package installation is built into Imagr. See See [[Workflow Config#packages]]
 
 #### Partitioning
 
