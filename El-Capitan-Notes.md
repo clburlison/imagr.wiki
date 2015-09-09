@@ -1,4 +1,4 @@
-# Adding Bless NetBoot Servers
+### Adding Bless NetBoot Servers
 Starting with El Capitan, you can only bless to servers that are "trusted". In order to facilitate this, you can run a **first-boot false** script/package in your workflows. The following is an example of an embedded script.
 ```
 <dict>
