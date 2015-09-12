@@ -11,6 +11,7 @@ The included [``Makefile``](https://github.com/grahamgilbert/imagr/blob/master/M
 * ``BUILD`` - Variable to use the latest Github [release](https://github.com/grahamgilbert/imagr/releases) for building a Netboot set or local developmental code. Options: ``Release`` OR ``Testing``.
 * ``VALIDATE`` - Validates your Imagr Configuration plist for formatting issues.
 * ``INDEX`` - Configures NBImageInfo.plist with an Index value. Override this if you already have hosted NBIs.
+* ``SYSLOG`` - Configures logging to a remote syslog server.  Transport options are ``UDP`` or ``TCP``, facility must be lower case.
 
 ``` bash
 # Defaults
@@ -24,6 +25,7 @@ AUTONBIURL=https://bitbucket.org/bruienne/autonbi/raw/master/AutoNBI.py
 FOUNDATIONPLISTURL=https://raw.githubusercontent.com/munki/munki/master/code/client/munkilib/FoundationPlist.py
 INDEX="5001"
 VALIDATE=True
+SYSLOG=none
 ```
 
 Sample ``config.mk``:
@@ -36,4 +38,5 @@ NBI="MavImagr"
 ARGS="--enable-nbi --add-python --add-ruby" # Enable Netboot set, include python, include ruby
 BUILD=Testing
 INDEX="5555"
+SYSLOG="syslog://10.10.0.134:514/?transport=UDP&facility=local7"
 ```
