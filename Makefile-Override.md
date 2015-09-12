@@ -35,7 +35,7 @@ URL="http://10.10.0.134/imagr_config.plist"
 APP="/Applications/Install OS X Mavericks.app"
 OUTPUT="/Volumes/data/temp"
 NBI="MavImagr"
-ARGS="--enable-nbi --add-python --add-ruby" # Enable Netboot set, include python, include ruby
+ARGS=--enable-nbi --add-python --default # Enable Netboot set, include python, set as default nbi
 BUILD=Testing
 INDEX="5555"
 SYSLOG="syslog://10.10.0.134:514/?transport=UDP&facility=local7"
