@@ -10,8 +10,6 @@ Imagr will send the following data:
 * ``message``: A descriptive message about the current task being performed.
 
 # Syslog 
-_(This is currently only in the development version of Imagr)_
-
 To enable reporting to a remote syslog server, set the ``SYSLOG`` key in [the Makefile](Makefile-Override).
 
 Imagr will send the following data:
