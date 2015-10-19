@@ -44,8 +44,7 @@ By default, Imagr will bless the target volume to set it as the startup volume. 
 ```
 
 #### Included Workflow
-It is possible to chain workflows together using the ``included_workflow`` type. Many environments will have more than one workflow but will also have a need for custom packages/scripts. Instead of duplicating large chunks of data in your Workflow Config you are able to create "sub-workflows" that you might wish to include in multiple workflows. (This is currently only in the development version of Imagr)
-
+It is possible to chain workflows together using the ``included_workflow`` type. Many environments will have more than one workflow but will also have a need for custom packages/scripts. Instead of duplicating large chunks of data in your Workflow Config you are able to create "sub-workflows" that you might wish to include in multiple workflows. *WARNING* There is no checking for loops
 ``` xml
 <dict>
   <key>type</key>
@@ -56,7 +55,7 @@ It is possible to chain workflows together using the ``included_workflow`` type.
 ```
 #### Hidden
 
-By default, all workflows are included in the dropdown. If you have workflows that are only to be used within another workflow as an included workflow component, you should make them as hidden. Defaults to ``false``. (This is currently only in the development version of Imagr)
+By default, all workflows are included in the dropdown. If you have workflows that are only to be used within another workflow as an included workflow component, you should make them as hidden. Defaults to ``false``. 
 
 ``` xml
 <key>hidden</key>
