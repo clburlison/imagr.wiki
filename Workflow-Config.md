@@ -1,4 +1,4 @@
-Taking inspiration from DeployStudio, Imagr supports multiple workflows - these workflows currently consist of an image and optionally packages and scripts. The ``serverurl`` key points to your workflow configuration, referenced in the documentation as ``imagr_config.plist``. This plist can be named anything but needs to match your ``serverurl`` key from ``com.grahamgilbert.Imagr.plist``. The majority of the options should be obvious (sample located below).
+Taking inspiration from DeployStudio, Imagr supports multiple workflows - these workflows consist of components like an image, packages and scripts. The ``serverurl`` key points to your workflow configuration, referenced in the documentation as ``imagr_config.plist``. This plist can be named anything but needs to match your ``serverurl`` key from ``com.grahamgilbert.Imagr.plist``. The majority of the options should be obvious (sample located below).
 
 #### Configuration Plist Validation
 
