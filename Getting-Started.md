@@ -10,4 +10,4 @@ This component can be run on OS X using Apple's [Server](https://itunes.apple.co
 The NetInstall set is the main component that allows Imagr to function. The recommended solution to create a NetInstall environment for Imagr is to use AutoNBI. A guide specific to the creation of such a set can be found [here](Automatic-Creation).
 
 ### Other components
-Other requirements to using Imagr is an image you wish to restore to clients. The image is deployed using ASR over HTTP. An image that is produced by [AutoDMG](https://github.com/MagerValp/AutoDMG) will work perfectly. You might optionally wish to install packages and even scripts. 
+You need things to deploy / install! Images are deployed using ASR over HTTP. An image that is produced by [AutoDMG](https://github.com/MagerValp/AutoDMG) will work perfectly. Bundle style packages need to be wrapped in a dmg.
