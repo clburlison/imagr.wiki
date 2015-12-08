@@ -16,7 +16,7 @@ The included [``Makefile``](https://github.com/grahamgilbert/imagr/blob/master/M
 ``` bash
 # Defaults
 URL="http://192.168.178.135/imagr_config.plist"
-APP="/Applications/Install OS X Yosemite.app"
+APP="/Applications/Install OS X El Capitan.app"
 OUTPUT=~/Desktop
 NBI="Imagr"
 ARGS= --enable-nbi --add-python
@@ -32,7 +32,7 @@ Sample ``config.mk``:
 
 ``` bash
 URL="http://10.10.0.134/imagr_config.plist"
-APP="/Applications/Install OS X Mavericks.app"
+APP="/Applications/Install OS X Yosemite.app"
 OUTPUT="/Volumes/data/temp"
 NBI="MavImagr"
 ARGS=--enable-nbi --add-python --default # Enable Netboot set, include python, set as default nbi
