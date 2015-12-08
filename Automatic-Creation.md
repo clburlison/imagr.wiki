@@ -24,7 +24,7 @@ INDEX="5001"
 VALIDATE=True
 ```
 
-You can change these default variables in a [config.mk](Makefile-Override) or via command line arguments. [Make](http://www.gnu.org/software/make/) is very particular to quotation marks so please pay attention to the examples!
+You can change these default variables in a [config.mk](Makefile-Override) or via command line arguments. [Make](http://www.gnu.org/software/make/) is **very particular** to quotation marks so please pay attention to the examples!
 
 **Command Line Argument Examples:**
 
