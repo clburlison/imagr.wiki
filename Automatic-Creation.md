@@ -13,7 +13,7 @@ The included [Makefile](https://github.com/grahamgilbert/imagr/blob/master/Makef
 ``` bash
 URL="http://192.168.178.135/imagr_config.plist"
 REPORTURL=none
-APP="/Applications/Install OS X Yosemite.app"
+APP="/Applications/Install OS X El Capitan.app"
 OUTPUT=~/Desktop
 NBI="Imagr"
 ARGS= --enable-nbi --add-python
@@ -40,13 +40,13 @@ $ make nbi
 $ make nbi URL="http://my_server/imagr_config.plist"
 
 # Set a custom URL and a report URL
-$ make nbi URL="http://my_server/imagr_config.plist" REPORTURL="http://192.123.456.789/report"
+$ make nbi URL="http://my_server/imagr_config.plist" REPORTURL="http://my_server/report"
 
 # Set a custom URL and output path
 $ make nbi URL="http://my_server/imagr_config.plist" OUTPUT=~/Documents
 
 # Set a custom URL, output path, application installer, and NetInstall name
-$ make nbi URL="http://my_server/imagr_config.plist" APP="/Applications/Install OS X Mavericks.app" OUTPUT=/Volumes/data/temp/ NBI="myImagr"
+$ make nbi URL="http://my_server/imagr_config.plist" APP="/Applications/Install\ OS\ X\ El\ Capitan.app" OUTPUT=/Volumes/data/temp/ NBI="myImagr"
 
 # Live on the edge - use the current development code rather than the release version
 $ make nbi URL="http://my_server/imagr_config.plist" BUILD=Testing
