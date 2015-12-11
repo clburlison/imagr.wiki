@@ -77,7 +77,7 @@ Disk Images are mounted over HTTP & then restored via Apple Software Restore (AS
 
 #### Packages
 
-Packages can be installed at first boot (the default -- ``<true/>``) or during a Imagr workflow run. Modify the ``first_boot`` key to install packages during the Imagr runtime:
+Packages can be installed at first boot (the default -- ``<true/>``) or during a Imagr workflow run. Modify the ``first_boot`` key to install packages during the Imagr runtime. You can specify a flat package or a bundle style package that is in a disk image.
 
 ``` xml
 <dict>
@@ -87,6 +87,24 @@ Packages can be installed at first boot (the default -- ``<true/>``) or during a
     <string>http://192.168.178.135/MunkiTools.pkg</string>
     <key>first_boot</key>
     <false/>
+</dict>
+```
+
+Extra HTTP headers can be specified for flat packages (added in 0.0.5):
+
+``` xml
+<dict>
+    <key>type</key>
+    <string>package</string>
+    <key>url</key>
+    <string>http://192.168.178.135/MunkiTools.pkg</string>
+    <key>additional_headers</key>
+    <array>
+        <string>Authorization: Basic YWRtaW46c2VjcmV0</string>
+        <string>X-enrolment-build: production</string>
+        <string>X-enrolment-site: london</string>
+        <string>X-enrolment-salgroup: 36</string>
+    </array>
 </dict>
 ```
 
@@ -147,7 +165,7 @@ Any non-xml safe characters will need to be encoded. The following variables are
 * ``{{serial_number}}`` - access to the machine's serial number
 * ``{{machine_model}}`` - access to the machine's model
 
-**Method 2: Script Url**
+**Method 2: Script URL**
 
 ``` xml
 <dict>
@@ -159,6 +177,24 @@ Any non-xml safe characters will need to be encoded. The following variables are
 ```
 
 Note both methods support the ``first_boot`` key which allows scripts to be executed at first boot (the default -- ``<true/>``) or during a Imagr workflow run. Changing the ``first_boot`` key to false will run scripts during the Imagr runtime. See above for examples.
+
+When using a URL, you can pass additional HTTP headers (added in 0.0.5):
+
+```xml
+<dict>
+    <key>type</key>
+    <string>script</string>
+    <key>url</key>
+    <string>http://192.168.178.135/get_script</string>
+    <key>additional_headers</key>
+    <array>
+        <string>Authorization: Basic YWRtaW46c2VjcmV0</string>
+        <string>X-enrolment-build: production</string>
+        <string>X-enrolment-site: london</string>
+        <string>X-enrolment-salgroup: 36</string>
+    </array>
+</dict>
+```
 
 #### Erase Volume 
 
