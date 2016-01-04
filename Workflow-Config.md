@@ -249,6 +249,19 @@ The target parent disk of the target volume can be repartitioned with a new set 
 </dict>
 ```
 
+#### Default Workflow
+
+By default, Imagr displays the configured workflows in the order in which they were defined.  The first workflow in the configuration file is automatically chosen in the "Choose Workflow" dropdown box.
+
+The ``default_workflow`` key allows you to override this behaviour.
+
+``` xml
+<key>default_workflow</key>
+<string>Munki_10103</string>
+```
+
+The value *must* match the name of one of the workflows or validation will fail.
+
 ---
 
 Sample ``imagr_config.plist``:
