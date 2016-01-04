@@ -21,6 +21,8 @@ The password is a SHA hash - designed to stop customers from accidentally imagin
 $ python -c 'import hashlib; print hashlib.sha512("YOURPASSWORDHERE").hexdigest()'
 ```
 
+As of v0.0.6, the password is no longer required.  Leaving the password key out of the configuration will bypass the login screen entirely.  This may allow users to re-image their own machines, so be careful.
+
 #### Restart Action
 
 Each workflow can have a ``restart_action`` defined. If no ``restart_action`` is specified, Imagr will fall back to the default of ``none``.
@@ -264,7 +266,7 @@ Sample ``imagr_config.plist``:
       <key>name</key>
       <string>Munki_10103</string>
       <key>description</key>
-      <string>Deploys a 10.10.3 image with Munki Tools and it's configuration.</string>
+      <string>Deploys a 10.10.3 image with Munki Tools and its configuration.</string>
       <key>components</key>
       <array>
         <dict>
