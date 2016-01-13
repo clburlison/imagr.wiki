@@ -297,6 +297,7 @@ Imagr has the ability to automatically execute a workflow without user interacti
 If a password is set, the countdown will only begin once a user has logged in.  Users may click the Cancel button and choose a different workflow to execute.
 
 The value *must* match the name of one of the workflows or validation will fail.
+
 ---
 
 Sample ``imagr_config.plist``:
