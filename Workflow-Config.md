@@ -55,6 +55,29 @@ It is possible to chain workflows together using the ``included_workflow`` type.
   <string>Some Workflow Name Here</string>
 </dict>
 ```
+
+##### Scripted included workflows
+
+From Imagr 0.0.6, you can determine the included workflow by using the output of a script. Imagr will run the script and will only select an included workflow if:
+
+* The script exits with a 0 exit code
+* The script's stdout matches the name of a workflow prepended with ``ImagrIncludedWorkflow: `` (including the space between the : and the name of the workflow)
+
+``` xml
+<dict>
+    <key>type</key>
+    <string>included_workflow</string>
+    <key>script</key>
+    <string>#!/usr/bin/python
+model = "{{machine_model}}"
+if model.startswith("VMware"):
+    print 'ImagrIncludedWorkflow: vmware_tools'
+else:
+    print 'ImagrIncludedWorkflow: no_vmware_tools'</string>
+    </dict>
+</dict>
+```
+
 #### Hidden
 
 By default, all workflows are included in the dropdown. If you have workflows that are only to be used within another workflow as an included workflow component, you should make them as hidden. Defaults to ``false``. 
