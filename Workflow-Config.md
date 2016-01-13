@@ -283,8 +283,20 @@ The ``default_workflow`` key allows you to override this behaviour.
 <string>Munki_10103</string>
 ```
 
-The value *must* match the name of one of the workflows or validation will fail.
+The value *must* match the name of one of the workflows or validation will fail.  This setting only affects the UI.
 
+#### Autorun
+
+Imagr has the ability to automatically execute a workflow without user interaction.  When Imagr launches and the `autorun` property is set, a 30s countdown begins.  Once the timer expires, the workflow specified in the property is executed.
+
+```xml
+<key>autorun</key>
+<string>Munki_10103</string>
+```
+
+If a password is set, the countdown will only begin once a user has logged in.  Users may click the Cancel button and choose a different workflow to execute.
+
+The value *must* match the name of one of the workflows or validation will fail.
 ---
 
 Sample ``imagr_config.plist``:
