@@ -21,7 +21,7 @@ The password is a SHA hash - designed to stop customers from accidentally imagin
 $ python -c 'import hashlib; print hashlib.sha512("YOURPASSWORDHERE").hexdigest()'
 ```
 
-As of v0.0.6, the password is no longer required.  Leaving the password key out of the configuration will bypass the login screen entirely.  This may allow users to re-image their own machines, so be careful.
+As of Imagr 1.0.0, the password is no longer required.  Leaving the password key out of the configuration will bypass the login screen entirely.  This may allow users to re-image their own machines, so be careful.
 
 #### Restart Action
 
@@ -58,7 +58,7 @@ It is possible to chain workflows together using the ``included_workflow`` type.
 
 ##### Scripted included workflows
 
-From Imagr 0.0.6, you can determine the included workflow by using the output of a script. Imagr will run the script and will only select an included workflow if:
+From Imagr 1.0.0, you can determine the included workflow by using the output of a script. Imagr will run the script and will only select an included workflow if:
 
 * The script exits with a 0 exit code
 * The script's stdout matches the name of a workflow prepended with ``ImagrIncludedWorkflow: `` (including the space between the : and the name of the workflow)
