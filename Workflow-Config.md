@@ -1,4 +1,21 @@
-Taking inspiration from DeployStudio, Imagr supports multiple workflows - these workflows consist of components like an image, packages and scripts. The ``serverurl`` key points to your workflow configuration, referenced in the documentation as ``imagr_config.plist``. This plist can be named anything but needs to match your ``serverurl`` key from ``com.grahamgilbert.Imagr.plist``. The majority of the options should be obvious (sample located below).
+Imagr supports multiple workflows - these workflows consist of components like an image, packages and scripts. The ``serverurl`` key points to your workflow configuration, referenced in the documentation as ``imagr_config.plist``. This plist can be named anything but needs to match your ``serverurl`` key from ``com.grahamgilbert.Imagr.plist``. The majority of the options should be obvious (sample located below).
+
+#### Component Ordering
+
+Imagr will respect the order you put your components in, and will perform the tasks sequentially. There are situations where you may not realise the implications of this, for example the following order will result in the computer name not being set because the image task will erase the disk after the naming script has been copied to the target volume:
+
+``` xml
+<dict>
+    <key>type</key>
+    <string>computer_name</string>
+</dict>
+<dict>
+    <key>type</key>
+    <string>image</string>
+    <key>url</key>
+    <string>http://192.168.178.135/osx_custom_150410-10.10.3-14D131.hfs.dmg</string>
+</dict>
+```
 
 #### Configuration Plist Validation
 
