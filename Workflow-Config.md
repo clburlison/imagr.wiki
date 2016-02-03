@@ -184,6 +184,43 @@ Adding the ``auto`` key will use the default name (either existing or serial) wi
 </dict>
 ```
 
+#### Localization
+
+Imagr supports setting the following items (as of 1.0.3):
+
+* Keyboard Layout Name
+* Keyboard Layout ID
+* Language
+* Locale (currency, date format etc)
+* Timezone
+
+To generate possible values for these, you can use the included ``get_locale`` tool.
+
+``` bash
+$ ./get_locale gb
+```
+
+All values are optional, if you leave any out, they will be left untouched.
+
+Example configuration:
+
+``` xml
+<dict>
+    <key>type</key>
+    <string>localize</string>
+    <key>keyboard_layout_name</key>
+    <string>British</string>
+    <key>keyboard_layout_id</key>
+    <integer>2</integer>
+    <key>language</key>
+    <string>en</string>
+    <key>locale</key>
+    <string>en_GB</string>
+    <key>timezone</key>
+    <string>Europe/London</string>
+</dict>
+```
+
 #### Scripts
 
 Scripts can be utilized with Imagr two ways: 
