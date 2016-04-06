@@ -1,3 +1,5 @@
+All of the below, unless specified should be run on a machine running OS X.
+
 ## tl;dr (or, I just want an NBI)
 
 * Step 1: Make a [configuration plist](Workflow-Config)
