@@ -1,0 +1,177 @@
+**(This is in the development stage. Not in an official release yet. PR living here: [PR 128](https://github.com/grahamgilbert/imagr/pull/128))**
+
+It is a common request to have Imagr run self contained without the need for a NetBoot or web server. This page will use external tools in order to do just that. The main advantage to running Imagr off of an external drive is the usage of USB 3.0 or Thunderbolt in order to achieve much faster speeds than a single gigabit ethernet interface can obtain.
+
+It is possible to create an external drive with both [NBICreator](https://github.com/NBICreator/NBICreator) and [AutoImagrNBI](https://macmule.com/projects/autoimagrnbi/). Steps for both projects will be below.
+
+**Note:** when using local file resources make sure the URL has the triple forward slash. IE: `file:///`
+
+## Table of Contents
+
+- [NBICreator](#nbicreator)
+- [AutoImagrNBI](#autoimagrnbi)
+- [Sample imagr_config.plist](#sample-imagr_configplist)
+
+<!-- end toc -->
+
+
+### NBICreator
+
+1. Download [NBICreator](https://github.com/NBICreator/NBICreator/releases/latest).
+
+1. When NBICreator opens select the "Imagr" tab.
+
+1. Select your source. 
+
+  [[https://raw.githubusercontent.com/wiki/clburlison/imagr/img/NBICreator-01.png]]
+
+1. Under the "Imagr" sub-menu make sure and add your "Configuration URL", use a temporary URL like `http://10.10.10.10/imagr_config.plist`. This menu will also allow you to choose your Imagr version.
+
+  **Note:** NBICreator is making a NetInstall set so the Volume name with show up as "Image Volume" when booted. Also, NBICreator does not support `file:///` urls at this time. So we will modify your URL post build.
+  
+  ```bash
+  open /Volumes/imagr/NetInstall.NetInstall.sparseimage
+  defaults write /Volumes/OS\ X\ Base\ System/Library/Preferences/com.grahamgilbert.Imagr serverurl "file:///Volumes/Image Volume/imagr/imagr_config.plist"
+  umount /Volumes/OS\ X\ Base\ System
+  ```
+
+  [[https://raw.githubusercontent.com/wiki/clburlison/imagr/img/NBICreator-02.png]]
+
+1. Under the "Debug" menu, enable the "Make NetInstall images Read/Write" option. While optional it is a good idea to also include the Console.app.
+
+  [[https://raw.githubusercontent.com/wiki/clburlison/imagr/img/NBICreator-02b.png]]
+
+1. Under the "Post-Workflow" menu you should select your external drive and rename it to "imagr" (this much match your configuration url from the previous step).
+
+  [[https://raw.githubusercontent.com/wiki/clburlison/imagr/img/NBICreator-03.png]]
+
+1. Click "Build" button to start the creation process. NBICreator will make a valid NetInstall nbi and make your external drive bootable by restoring the NetInstall set. 
+
+1. Copy necessary files to your external drive to make your drive self contained. Your external drive might look like below: 
+
+    ```bash
+    | /Volumes/imagr/
+    ├── NetInstall.sparseimage
+    ├── System (hidden)
+    │   └── Library
+    │       ├── Caches
+    │       │   └── com.apple.kext.caches
+    │       │       └── Startup
+    │       │           └── prelinkedkernel
+    │       └── CoreServices
+    │           ├── PlatformSupport.plist
+    │           └── boot.efi
+    ├── imagr
+    │   ├── images
+    │   │   ├── Install10.11.4.pkg
+    │   │   └── osx_updated_160129-10.11.3-15D21.hfs.dmg
+    │   ├── imagr_config.plist
+    │   ├── packages
+    │   │   ├── clearReg.pkg
+    │   │   ├── create_admin_user.pkg
+    │   │   └── munkitools-2.4.0.2625.pkg
+    │   └── scripts
+    │       └── my_awesome_script.sh
+    └── usr (hidden)
+        └── standalone
+            └── i386
+                └── boot.efi
+    ```
+
+
+
+
+### AutoImagrNBI
+
+1. Download [AutoImagrNBI](https://github.com/macmule/AutoImagrNBI/releases/latest).
+
+1. When you open AutoImagrNBI you will want to select an OS. This should be a clean restorable dmg, something from [AutoDMG](https://github.com/MagerValp/AutoDMG).
+  
+  [[https://raw.githubusercontent.com/wiki/clburlison/imagr/img/AutoImagrNBI-01.png]]
+
+1. Now you will want to either Download or manually select your Imagr.app.
+  
+  [[https://raw.githubusercontent.com/wiki/clburlison/imagr/img/AutoImagrNBI-02.png]]
+
+1. Now you need to input a local path to your imagr_config.plist. IE: `file:///Users/Shared/imagr/imagr_config.plist`. Once your URL has been typed make sure and click "enter".
+  
+  **Note:** This path is relative to the boot drive. In this example you will need to copy your `imagr_config.plist` and necessary files to the external drive.
+  
+  [[https://raw.githubusercontent.com/wiki/clburlison/imagr/img/AutoImagrNBI-03.png]]
+
+1. Click on the "Options" button in the lower left corner and navigate to the "Advanced" tab. Make sure the "Create A Restorable DMG" checkbox is enabled.
+  
+  [[https://raw.githubusercontent.com/wiki/clburlison/imagr/img/AutoImagrNBI-04.png]]
+
+1. All other settings are optional, modify to your taste. Click the "Build" button to start the creation process. You will need to enter your administrative credentials in the following popup.
+  
+  [[https://raw.githubusercontent.com/wiki/clburlison/imagr/img/AutoImagrNBI-05.png]]
+
+1. When your build is complete your "NetBoot.restorable.dmg" file can be restored to a external drive via Disk Utility or the `hdiutil` command line tool.
+
+1. Copy necessary files to your external drive to make your drive self contained.
+
+### Sample `imagr_config.plist`
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+  <dict>
+    <key>workflows</key>
+    <array>
+      <dict>
+        <key>name</key>
+        <string>Test install</string>
+        <key>restart_action</key>
+        <string>none</string>
+        <key>description</key>
+        <string>This is will install stuff from a file:/// resource</string>
+        <key>components</key>
+        <array>
+          <dict>
+            <key>type</key>
+            <string>image</string>
+            <key>url</key>
+            <string>file:///Users/Shared/imagr/images/osx_updated_160129-10.11.3-15D21.hfs.dmg</string>
+          </dict>
+          <dict>
+            <key>type</key>
+            <string>package</string>
+            <key>url</key>
+            <string>file:///Users/Shared/imagr/cltools/Command_Line_Tools_OS_X_10.11_for_Xcode_7.2.dmg</string>
+            <key>first_boot</key>
+            <false/>
+          </dict>
+          <dict>
+            <key>type</key>
+            <string>package</string>
+            <key>url</key>
+            <string>file:///Users/Shared/imagr/packages/admin_user.pkg</string>
+            <key>first_boot</key>
+            <true/>
+          </dict>
+          <dict>
+            <key>type</key>
+            <string>script</string>
+            <key>url</key>
+            <string>file:///Users/Shared/imagr/scripts/awesomeness.sh</string>
+            <key>first_boot</key>
+            <false/>
+          </dict>
+          <dict>
+            <key>type</key>
+            <string>script</string>
+            <key>content</key>
+            <string>#!/bin/bash
+  echo "&lt;"
+  echo "{{target_volume}}"
+  /usr/bin/touch "{{target_volume}}/some_file"</string>
+          </dict>
+        </array>
+      </dict>
+    </array>
+  </dict>
+</plist>
+
+```
