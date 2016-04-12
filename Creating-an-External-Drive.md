@@ -113,6 +113,8 @@ It is possible to create an external drive with both [NBICreator](https://github
 
 ### Sample `imagr_config.plist`
 
+For AutoImagrNBI with your stored Imagr data in '/Users/Shared/imagr'
+
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
@@ -156,6 +158,71 @@ It is possible to create an external drive with both [NBICreator](https://github
             <string>script</string>
             <key>url</key>
             <string>file:///Users/Shared/imagr/scripts/awesomeness.sh</string>
+            <key>first_boot</key>
+            <false/>
+          </dict>
+          <dict>
+            <key>type</key>
+            <string>script</string>
+            <key>content</key>
+            <string>#!/bin/bash
+  echo "&lt;"
+  echo "{{target_volume}}"
+  /usr/bin/touch "{{target_volume}}/some_file"</string>
+          </dict>
+        </array>
+      </dict>
+    </array>
+  </dict>
+</plist>
+
+```
+
+For NBICreator
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+  <dict>
+    <key>workflows</key>
+    <array>
+      <dict>
+        <key>name</key>
+        <string>Test install</string>
+        <key>restart_action</key>
+        <string>none</string>
+        <key>description</key>
+        <string>This is will install stuff from a file:/// resource</string>
+        <key>components</key>
+        <array>
+          <dict>
+            <key>type</key>
+            <string>image</string>
+            <key>url</key>
+            <string>file:///Volumes/Image\ Volume/imagr/images/osx_updated_160129-10.11.3-15D21.hfs.dmg</string>
+          </dict>
+          <dict>
+            <key>type</key>
+            <string>package</string>
+            <key>url</key>
+            <string>file:///Volumes/Image\ Volume/imagr/cltools/Command_Line_Tools_OS_X_10.11_for_Xcode_7.2.dmg</string>
+            <key>first_boot</key>
+            <false/>
+          </dict>
+          <dict>
+            <key>type</key>
+            <string>package</string>
+            <key>url</key>
+            <string>file:///Volumes/Image\ Volume/imagr/packages/admin_user.pkg</string>
+            <key>first_boot</key>
+            <true/>
+          </dict>
+          <dict>
+            <key>type</key>
+            <string>script</string>
+            <key>url</key>
+            <string>file:///Volumes/Image\ Volume/imagr/scripts/awesomeness.sh</string>
             <key>first_boot</key>
             <false/>
           </dict>
