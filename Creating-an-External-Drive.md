@@ -27,7 +27,7 @@ It is possible to create an external drive with both [NBICreator](https://github
 
 1. Under the "Imagr" sub-menu make sure and add your "Configuration URL", use a temporary URL like `http://ThisDoesNotMatter/imagr_config.plist`. This menu will also allow you to choose your Imagr version.
 
-  **Note:** NBICreator is making a NetInstall set so the Volume name will show up as "Image Volume" when booted from the drive. Also, NBICreator does not support `file:///` urls at this time. So we will modify your URL post build. We will
+  **Note:** NBICreator is making a NetInstall set so the Volume name will show up as "Image Volume" when booted from the drive. We will update the Configuration URL later as NBICreator does not support `file:///` urls at this time.
 
 
   [[https://raw.githubusercontent.com/wiki/clburlison/imagr/img/NBICreator-02.png]]
