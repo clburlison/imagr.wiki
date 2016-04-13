@@ -27,13 +27,8 @@ It is possible to create an external drive with both [NBICreator](https://github
 
 1. Under the "Imagr" sub-menu make sure and add your "Configuration URL", use a temporary URL like `http://ThisDoesNotMatter/imagr_config.plist`. This menu will also allow you to choose your Imagr version.
 
-  **Note:** NBICreator is making a NetInstall set so the Volume name will show up as "Image Volume" when booted. Also, NBICreator does not support `file:///` urls at this time. So we will modify your URL post build.
-  
-  ```bash
-  open /Volumes/imagr/NetInstall.NetInstall.sparseimage
-  defaults write /Volumes/OS\ X\ Base\ System/Library/Preferences/com.grahamgilbert.Imagr serverurl "file:///Volumes/Image Volume/imagr/imagr_config.plist"
-  umount /Volumes/OS\ X\ Base\ System
-  ```
+  **Note:** NBICreator is making a NetInstall set so the Volume name will show up as "Image Volume" when booted from the drive. Also, NBICreator does not support `file:///` urls at this time. So we will modify your URL post build. We will
+
 
   [[https://raw.githubusercontent.com/wiki/clburlison/imagr/img/NBICreator-02.png]]
 
@@ -41,11 +36,21 @@ It is possible to create an external drive with both [NBICreator](https://github
 
   [[https://raw.githubusercontent.com/wiki/clburlison/imagr/img/NBICreator-02b.png]]
 
-1. Under the "Post-Workflow" sub-menu you should select your external drive and rename it to "imagr" (this much match your configuration url from the previous step).
+1. Under the "Post-Workflow" sub-menu you should select your external drive and rename it to whatever you like. IE: `banana`, `my_drive`, `imagr`...truly doesn't matter.
 
   [[https://raw.githubusercontent.com/wiki/clburlison/imagr/img/NBICreator-03.png]]
 
-1. Click "Build" button to start the creation process. NBICreator will make a valid NetInstall nbi and make your external drive bootable by restoring the NetInstall set. 
+1. Click "Build" button to start the creation process. NBICreator will make a valid NetInstall NBI and make your external drive bootable by restoring the NetInstall set. 
+
+1. After the build is complete, you need to fix the Imagr Configuration URL (reasoning in step 4):
+  
+  ```bash
+  open /Volumes/imagr/NetInstall.NetInstall.sparseimage
+  defaults write /Volumes/OS\ X\ Base\ System/Library/Preferences/com.grahamgilbert.Imagr serverurl "file:///Volumes/Image Volume/imagr/imagr_config.plist"
+  umount /Volumes/OS\ X\ Base\ System
+  ```
+  
+  **Note:** your url _WILL_ start with `file:///Volumes/Image Volume`...this is due to how the spareimage is mounted.
 
 1. Copy necessary files to your external drive to make your drive self contained. Your external drive might look like below: 
 
