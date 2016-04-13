@@ -27,7 +27,7 @@ It is possible to create an external drive with both [NBICreator](https://github
 
 1. Under the "Imagr" sub-menu make sure and add your "Configuration URL", use a temporary URL like `http://10.10.10.10/imagr_config.plist`. This menu will also allow you to choose your Imagr version.
 
-  **Note:** NBICreator is making a NetInstall set so the Volume name with show up as "Image Volume" when booted. Also, NBICreator does not support `file:///` urls at this time. So we will modify your URL post build.
+  **Note:** NBICreator is making a NetInstall set so the Volume name will show up as "Image Volume" when booted. Also, NBICreator does not support `file:///` urls at this time. So we will modify your URL post build.
   
   ```bash
   open /Volumes/imagr/NetInstall.NetInstall.sparseimage
