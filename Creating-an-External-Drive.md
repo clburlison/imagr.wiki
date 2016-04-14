@@ -1,6 +1,6 @@
 **(This is in the development stage. Not in an official release yet. PR living here: [PR 128](https://github.com/grahamgilbert/imagr/pull/128))**
 
-It is a common request to have Imagr run self contained without the need for a NetBoot or web server. This page will use external tools in order to do just that. The main advantage to running Imagr off of an external drive is the usage of USB 3.0 or Thunderbolt in order to achieve much faster speeds than a single gigabit ethernet interface can obtain.
+It is a common request to have Imagr run without the need for a NetBoot or web server. This page will use external tools in order to do just that. The main advantage to running Imagr off of an external drive is the usage of USB 3.0 or Thunderbolt drives which have the potential to achieve much faster speeds than gigabit ethernet and it is self contained.
 
 It is possible to create an external drive with both [NBICreator](https://github.com/NBICreator/NBICreator) and [AutoImagrNBI](https://macmule.com/projects/autoimagrnbi/). Steps for both projects will be below.
 
