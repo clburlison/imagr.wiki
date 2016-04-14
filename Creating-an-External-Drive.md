@@ -169,14 +169,6 @@ For AutoImagrNBI with your stored Imagr data stored in '/Users/Shared/imagr' on 
             <key>type</key>
             <string>package</string>
             <key>url</key>
-            <string>file:///Users/Shared/imagr/cltools/Command_Line_Tools_OS_X_10.11_for_Xcode_7.2.dmg</string>
-            <key>first_boot</key>
-            <false/>
-          </dict>
-          <dict>
-            <key>type</key>
-            <string>package</string>
-            <key>url</key>
             <string>file:///Users/Shared/imagr/packages/admin_user.pkg</string>
             <key>first_boot</key>
             <true/>
@@ -232,14 +224,6 @@ For NBICreator with your stored Imagr data stored in an 'imagr' folder on the ro
             <string>image</string>
             <key>url</key>
             <string>file:///Volumes/Image\ Volume/imagr/images/osx_updated_160129-10.11.3-15D21.hfs.dmg</string>
-          </dict>
-          <dict>
-            <key>type</key>
-            <string>package</string>
-            <key>url</key>
-            <string>file:///Volumes/Image\ Volume/imagr/cltools/Command_Line_Tools_OS_X_10.11_for_Xcode_7.2.dmg</string>
-            <key>first_boot</key>
-            <false/>
           </dict>
           <dict>
             <key>type</key>
