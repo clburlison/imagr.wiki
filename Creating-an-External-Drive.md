@@ -40,7 +40,7 @@ It is possible to create an external drive with both [NBICreator](https://github
 
   [[https://raw.githubusercontent.com/wiki/clburlison/imagr/img/NBICreator-03.png]]
 
-1. Click "Build" button to start the creation process. NBICreator will make a valid NetInstall NBI and make your external drive bootable by restoring the NetInstall set. 
+1. All other settings are optional, modify to your taste. Click "Build" button to start the creation process. NBICreator will make a valid NetInstall NBI and make your external drive bootable by restoring the NetInstall set. 
 
 1. After the build is complete, you need to fix the Imagr Configuration URL (reasoning in step 4):
   
@@ -55,7 +55,8 @@ It is possible to create an external drive with both [NBICreator](https://github
 1. Copy necessary files to your external drive to make your drive self contained. Your external drive might look like below: 
 
     ```bash
-    | /Volumes/imagr/
+    bash-3.2$ tree /Volumes/imagr/
+    /Volumes/imagr/
     ├── NetInstall.sparseimage
     ├── System (hidden)
     │   └── Library
@@ -100,7 +101,7 @@ It is possible to create an external drive with both [NBICreator](https://github
 
 1. Now you need to input a local path to your imagr_config.plist. IE: `file:///Users/Shared/imagr/imagr_config.plist`. Once your URL has been typed make sure and click "enter".
   
-  **Note:** This path is relative to the boot drive. In this example you will need to copy your `imagr_config.plist` and necessary files to the external drive.
+  **Note:** This path can be relative to the external boot drive or an absolute path can be used.
   
   [[https://raw.githubusercontent.com/wiki/clburlison/imagr/img/AutoImagrNBI-03.png]]
 
@@ -114,7 +115,23 @@ It is possible to create an external drive with both [NBICreator](https://github
 
 1. When your build is complete your "NetBoot.restorable.dmg" file can be restored to a external drive via Disk Utility or the `hdiutil` command line tool.
 
-1. Copy necessary files to your external drive to make your drive self contained.
+1. Copy necessary files to your external drive to make your drive self contained. Your external drive might look like below:
+
+    ```bash
+    bash-3.2$ tree /Volumes/imagr/Users/Shared/imagr
+    /Volumes/imagr/Users/Shared/imagr
+    ├── imagr
+    │   ├── images
+    │   │   ├── Install10.11.4.pkg
+    │   │   └── osx_updated_160129-10.11.3-15D21.hfs.dmg
+    │   ├── imagr_config.plist
+    │   ├── packages
+    │   │   ├── clearReg.pkg
+    │   │   ├── create_admin_user.pkg
+    │   │   └── munkitools-2.4.0.2625.pkg
+    │   └── scripts
+    │       └── my_awesome_script.sh
+    ```
 
 ### Sample `imagr_config.plist`
 
