@@ -10,8 +10,8 @@ It is possible to create an external drive with both [AutoImagrNBI](https://macm
 
 - [AutoImagrNBI](#autoimagrnbi)
 - [NBICreator](#nbicreator)
-- [Sample AutoImagrNBI imagr_config.plist](#sample-autoimagrnbi-imagr_configplist)
-- [Sample NBICreator imagr_config.plist](#sample-nbicreator-imagr_configplist)
+- [Sample config for AutoImagrNBI](#sample-config-for-autoimagrnbi)
+- [Sample config for NBICreator](#sample-config-for-nbicreator)
 
 <!-- end toc -->
 
@@ -62,7 +62,7 @@ It is possible to create an external drive with both [AutoImagrNBI](https://macm
     │       └── my_awesome_script.sh
     ```
 
-1. Make sure and view the sample [imagr_config.plist for AutoImagrNBI](#sample-autoimagrnbi-imagr_configplist)
+1. Make sure and view the sample [imagr_config.plist for AutoImagrNBI](#sample-config-for-autoimagrnbi)
 
 
 
@@ -135,13 +135,13 @@ It is possible to create an external drive with both [AutoImagrNBI](https://macm
                 └── boot.efi
     ```
 
-1. Make sure and view the sample [imagr_config.plist for NBICreator](#sample-nbicreator-imagr_configplist)
+1. Make sure and view the sample [imagr_config.plist for NBICreator](#sample-config-for-nbicreator)
 
 
-### Sample AutoImagrNBI `imagr_config.plist`
+### Sample config for AutoImagrNBI
 
 
-For AutoImagrNBI with your stored Imagr data stored in '/Users/Shared/imagr' on your external drive.
+Sample `imagr_config.plist` for AutoImagrNBI with your stored Imagr data stored in '/Users/Shared/imagr' on your external drive.
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -198,9 +198,9 @@ For AutoImagrNBI with your stored Imagr data stored in '/Users/Shared/imagr' on 
 
 ```
 
-### Sample NBICreator `imagr_config.plist`
+### Sample config for `imagr_config.plist`
 
-For NBICreator with your stored Imagr data stored in an 'imagr' folder on the root of your external drive.
+Sample `imagr_config.plist` for NBICreator with your stored Imagr data stored in an 'imagr' folder on the root of your external drive.
 
 
 ```xml
