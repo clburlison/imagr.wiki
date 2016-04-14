@@ -63,7 +63,7 @@ It is possible to create an external drive with both [AutoImagrNBI](https://macm
     │       └── my_awesome_script.sh
     ```
 
-1. Make sure and view the `imagr_config.plist` sample for [AutoImagrNBI](#sample-autoimagrnbi)
+1. Make sure and view the `imagr_config.plist` sample for [AutoImagrNBI](#sample-autoimagrnbi).
 
 
 
@@ -136,7 +136,7 @@ It is possible to create an external drive with both [AutoImagrNBI](https://macm
                 └── boot.efi
     ```
 
-1. Make sure and view the `imagr_config.plist` sample for [NBICreator](#sample-nbicreator)
+1. Make sure and view the `imagr_config.plist` sample for [NBICreator](#sample-nbicreator).
 
 
 ### Sample AutoImagrNBI
@@ -178,7 +178,7 @@ Sample `imagr_config.plist` for AutoImagrNBI with your stored Imagr data stored 
             <key>type</key>
             <string>script</string>
             <key>url</key>
-            <string>file:///Users/Shared/imagr/scripts/awesomeness.sh</string>
+            <string>file:///Users/Shared/imagr/scripts/my_awesome_script.sh</string>
             <key>first_boot</key>
             <false/>
           </dict>
@@ -238,7 +238,7 @@ Sample `imagr_config.plist` for NBICreator with your stored Imagr data stored in
             <key>type</key>
             <string>script</string>
             <key>url</key>
-            <string>file:///Volumes/Image\ Volume/imagr/scripts/awesomeness.sh</string>
+            <string>file:///Volumes/Image\ Volume/imagr/scripts/my_awesome_script.sh</string>
             <key>first_boot</key>
             <false/>
           </dict>
