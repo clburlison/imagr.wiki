@@ -8,83 +8,12 @@ It is possible to create an external drive with both [NBICreator](https://github
 
 ## Table of Contents
 
-- [NBICreator](#nbicreator)
 - [AutoImagrNBI](#autoimagrnbi)
-- [Sample imagr_config.plist](#sample-imagr_configplist)
+- [NBICreator](#nbicreator)
+- [Sample AutoImagrNBI imagr_config.plist](#sample-autoimagrnbi-imagr_configplist)
+- [Sample NBICreator imagr_config.plist](#sample-nbicreator-imagr_configplist)
 
 <!-- end toc -->
-
-
-### NBICreator
-
-1. Download [NBICreator](https://github.com/NBICreator/NBICreator/releases/latest).
-
-1. When NBICreator opens select the "Imagr" tab.
-
-1. Select your source. 
-
-  [[https://raw.githubusercontent.com/wiki/clburlison/imagr/img/NBICreator-01.png]]
-
-1. Under the "Imagr" sub-menu make sure and add your "Configuration URL", use a temporary URL like `http://ThisDoesNotMatter/imagr_config.plist`. This menu will also allow you to choose your Imagr version.
-
-  **Note:** NBICreator is making a NetInstall set so the Volume name will show up as "Image Volume" when booted from the drive. We will update the Configuration URL later as NBICreator does not support `file:///` urls at this time.
-
-
-  [[https://raw.githubusercontent.com/wiki/clburlison/imagr/img/NBICreator-02.png]]
-
-1. Under the "Debug" sub-menu, enable the "Make NetInstall images Read/Write" option. While optional it is a good idea to also include the Console.app.
-
-  [[https://raw.githubusercontent.com/wiki/clburlison/imagr/img/NBICreator-02b.png]]
-
-1. Under the "Post-Workflow" sub-menu you should select your external drive and rename it to whatever you like. IE: `banana`, `my_drive`, `imagr`...truly doesn't matter.
-
-  [[https://raw.githubusercontent.com/wiki/clburlison/imagr/img/NBICreator-03.png]]
-
-1. All other settings are optional, modify to your taste. Click "Build" button to start the creation process. NBICreator will make a valid NetInstall NBI and make your external drive bootable by restoring the NetInstall set. 
-
-1. After the build is complete, you need to fix the Imagr Configuration URL (reasoning in step 4):
-  
-  ```bash
-  open /Volumes/imagr/NetInstall.NetInstall.sparseimage
-  defaults write /Volumes/OS\ X\ Base\ System/Library/Preferences/com.grahamgilbert.Imagr serverurl "file:///Volumes/Image Volume/imagr/imagr_config.plist"
-  umount /Volumes/OS\ X\ Base\ System
-  ```
-  
-  **Note:** your url _WILL_ start with `file:///Volumes/Image Volume`...this is due to how the spareimage is mounted.
-
-1. Copy necessary files to your external drive to make your drive self contained. Your external drive might look like below: 
-
-    ```bash
-    bash-3.2$ tree /Volumes/imagr/
-    /Volumes/imagr/
-    ├── NetInstall.sparseimage
-    ├── System (hidden)
-    │   └── Library
-    │       ├── Caches
-    │       │   └── com.apple.kext.caches
-    │       │       └── Startup
-    │       │           └── prelinkedkernel
-    │       └── CoreServices
-    │           ├── PlatformSupport.plist
-    │           └── boot.efi
-    ├── imagr
-    │   ├── images
-    │   │   ├── Install10.11.4.pkg
-    │   │   └── osx_updated_160129-10.11.3-15D21.hfs.dmg
-    │   ├── imagr_config.plist
-    │   ├── packages
-    │   │   ├── clearReg.pkg
-    │   │   ├── create_admin_user.pkg
-    │   │   └── munkitools-2.4.0.2625.pkg
-    │   └── scripts
-    │       └── my_awesome_script.sh
-    └── usr (hidden)
-        └── standalone
-            └── i386
-                └── boot.efi
-    ```
-
-
 
 
 ### AutoImagrNBI
@@ -133,9 +62,86 @@ It is possible to create an external drive with both [NBICreator](https://github
     │       └── my_awesome_script.sh
     ```
 
-### Sample `imagr_config.plist`
+1. Make sure and view the sample [imagr_config.plist for AutoImagrNBI](#sample-autoimagrnbi-imagr_configplist)
 
-For AutoImagrNBI with your stored Imagr data in '/Users/Shared/imagr'
+
+
+### NBICreator
+
+1. Download [NBICreator](https://github.com/NBICreator/NBICreator/releases/latest).
+
+1. When NBICreator opens select the "Imagr" tab.
+
+1. Select your source. 
+
+  [[https://raw.githubusercontent.com/wiki/clburlison/imagr/img/NBICreator-01.png]]
+
+1. Under the "Imagr" sub-menu make sure and add your "Configuration URL", use a temporary URL like `http://ThisDoesNotMatter/imagr_config.plist`. This menu will also allow you to choose your Imagr version.
+
+  **Note:** NBICreator is making a NetInstall set so the Volume name will show up as "Image Volume" when booted from the drive. We will update the Configuration URL later as NBICreator does not support `file:///` urls at this time.
+
+
+  [[https://raw.githubusercontent.com/wiki/clburlison/imagr/img/NBICreator-02.png]]
+
+1. Under the "Debug" sub-menu, enable the "Make NetInstall images Read/Write" option. While optional it is a good idea to also include the Console.app.
+
+  [[https://raw.githubusercontent.com/wiki/clburlison/imagr/img/NBICreator-02b.png]]
+
+1. Under the "Post-Workflow" sub-menu you should select your external drive and rename it to whatever you like. IE: `banana`, `my_drive`, `imagr`...truly doesn't matter.
+
+  [[https://raw.githubusercontent.com/wiki/clburlison/imagr/img/NBICreator-03.png]]
+
+1. All other settings are optional, modify to your taste. Click "Build" button to start the creation process. NBICreator will make a valid NetInstall NBI and make your external drive bootable by restoring the NetInstall set. 
+
+1. After the build is complete, you need to fix the Imagr Configuration URL (reasoning in step 4):
+  
+  ```bash
+  open /Volumes/imagr/NetInstall.NetInstall.sparseimage
+  defaults write /Volumes/OS\ X\ Base\ System/Library/Preferences/com.grahamgilbert.Imagr serverurl "file:///Volumes/Image Volume/imagr/imagr_config.plist"
+  umount /Volumes/OS\ X\ Base\ System
+  ```
+  
+  **Note:** your url _will_ start with `file:///Volumes/Image Volume`, this is due to how the spareimage is mounted.
+
+1. Copy necessary files to your external drive to make your drive self contained. Your external drive might look like below: 
+
+    ```bash
+    bash-3.2$ tree /Volumes/imagr/
+    /Volumes/imagr/
+    ├── NetInstall.sparseimage
+    ├── System (hidden)
+    │   └── Library
+    │       ├── Caches
+    │       │   └── com.apple.kext.caches
+    │       │       └── Startup
+    │       │           └── prelinkedkernel
+    │       └── CoreServices
+    │           ├── PlatformSupport.plist
+    │           └── boot.efi
+    ├── imagr
+    │   ├── images
+    │   │   ├── Install10.11.4.pkg
+    │   │   └── osx_updated_160129-10.11.3-15D21.hfs.dmg
+    │   ├── imagr_config.plist
+    │   ├── packages
+    │   │   ├── clearReg.pkg
+    │   │   ├── create_admin_user.pkg
+    │   │   └── munkitools-2.4.0.2625.pkg
+    │   └── scripts
+    │       └── my_awesome_script.sh
+    └── usr (hidden)
+        └── standalone
+            └── i386
+                └── boot.efi
+    ```
+
+1. Make sure and view the sample [imagr_config.plist for NBICreator](#sample-nbicreator-imagr_configplist)
+
+
+### Sample AutoImagrNBI `imagr_config.plist`
+
+
+For AutoImagrNBI with your stored Imagr data stored in '/Users/Shared/imagr' on your external drive.
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -200,7 +206,10 @@ For AutoImagrNBI with your stored Imagr data in '/Users/Shared/imagr'
 
 ```
 
-For NBICreator
+### Sample NBICreator `imagr_config.plist`
+
+For NBICreator with your stored Imagr data stored in an 'imagr' folder on the root of your external drive.
+
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
