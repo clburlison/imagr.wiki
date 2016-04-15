@@ -1,3 +1,7 @@
+### ‼️ This page uses two external projects. Please send issues accordingly. ‼️ 
+
+---
+
 **(This is in the development stage. Not in an official release yet. PR living here: [PR 128](https://github.com/grahamgilbert/imagr/pull/128))**
 
 It is a common request to have Imagr run without the need for a NetBoot or web server. This page will use external tools in order to do just that. The main advantage to running Imagr off of an external drive is the usage of USB 3.0 or Thunderbolt drives which have the potential to achieve much faster speeds than gigabit ethernet and it is self contained.
@@ -18,6 +22,9 @@ It is possible to create an external drive with both [AutoImagrNBI](https://macm
 
 
 ### AutoImagrNBI
+
+AutoImagrNBI is an **external** project please make sure and view the the [latest docs](https://macmule.com/projects/AutoImagrNBI/) if you run into issues.
+
 
 1. Download [AutoImagrNBI](https://github.com/macmule/AutoImagrNBI/releases/latest).
 
@@ -68,6 +75,8 @@ It is possible to create an external drive with both [AutoImagrNBI](https://macm
 
 
 ### NBICreator
+
+NBICreator is an **external** project please make sure and view the the [latest docs](https://github.com/NBICreator/NBICreator/wiki) if you run into issues. 
 
 1. Download [NBICreator](https://github.com/NBICreator/NBICreator/releases/latest). You'll want a BETA version that supports the file:/// url [here](https://github.com/NBICreator/NBICreator/pull/21#issuecomment-210326391).
 
