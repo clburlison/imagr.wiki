@@ -103,7 +103,7 @@ It is possible to create an external drive with both [AutoImagrNBI](https://macm
 
   [[https://raw.githubusercontent.com/wiki/clburlison/imagr/img/NBICreator-07.png]]
 
-1. All other settings are optional, modify to your taste. Click "Build" button to start the creation process. NBICreator will make a valid NetInstall NBI and make your external drive bootable by restoring the NetInstall set. 
+1. All other settings are optional, modify to your taste. Click the "Build" button to start the creation process. NBICreator will make a valid NetInstall NBI and make your external drive bootable by restoring the NetInstall set. 
 
   [[https://raw.githubusercontent.com/wiki/clburlison/imagr/img/NBICreator-08.png]]
 
