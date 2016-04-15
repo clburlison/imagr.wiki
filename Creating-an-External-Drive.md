@@ -69,7 +69,7 @@ It is possible to create an external drive with both [AutoImagrNBI](https://macm
 
 ### NBICreator
 
-1. Download [NBICreator](https://github.com/NBICreator/NBICreator/releases/latest).
+1. Download [NBICreator](https://github.com/NBICreator/NBICreator/releases/latest). You'll want a BETA version that supports the file:/// url [here](https://github.com/NBICreator/NBICreator/pull/21#issuecomment-210326391).
 
 1. When NBICreator opens select the "Imagr" tab.
 
@@ -227,13 +227,13 @@ Sample `imagr_config.plist` for NBICreator with your stored Imagr data stored in
             <key>type</key>
             <string>image</string>
             <key>url</key>
-            <string>file:///Volumes/Image\ Volume/imagr/images/osx_updated_160129-10.11.3-15D21.hfs.dmg</string>
+            <string>file:///Volumes/Image Volume/imagr/images/osx_updated_160129-10.11.3-15D21.hfs.dmg</string>
           </dict>
           <dict>
             <key>type</key>
             <string>package</string>
             <key>url</key>
-            <string>file:///Volumes/Image\ Volume/imagr/packages/admin_user.pkg</string>
+            <string>file:///Volumes/Image Volume/imagr/packages/admin_user.pkg</string>
             <key>first_boot</key>
             <true/>
           </dict>
@@ -241,7 +241,7 @@ Sample `imagr_config.plist` for NBICreator with your stored Imagr data stored in
             <key>type</key>
             <string>script</string>
             <key>url</key>
-            <string>file:///Volumes/Image\ Volume/imagr/scripts/my_awesome_script.sh</string>
+            <string>file:///Volumes/Image Volume/imagr/scripts/my_awesome_script.sh</string>
             <key>first_boot</key>
             <false/>
           </dict>
