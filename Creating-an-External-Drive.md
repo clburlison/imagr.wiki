@@ -77,32 +77,35 @@ It is possible to create an external drive with both [AutoImagrNBI](https://macm
 
   [[https://raw.githubusercontent.com/wiki/clburlison/imagr/img/NBICreator-01.png]]
 
-1. Under the "Imagr" sub-menu make sure and add your "Configuration URL", use a temporary URL like `http://ThisDoesNotMatter/imagr_config.plist`. This menu will also allow you to choose your Imagr version.
-
-  **Note:** NBICreator is making a NetInstall set so the Volume name will show up as "Image Volume" when booted from the drive. We will update the Configuration URL later as NBICreator does not support `file:///` urls at this time.
-
+1. Under the "General" sub-menu, change the name of your NBI to "external_drive". We do this so we don't accidentally upload this NBI to a NetBoot server.
 
   [[https://raw.githubusercontent.com/wiki/clburlison/imagr/img/NBICreator-02.png]]
 
-1. Under the "Debug" sub-menu, enable the "Make NetInstall images Read/Write" option. While optional it is a good idea to also include the Console.app.
-
-  [[https://raw.githubusercontent.com/wiki/clburlison/imagr/img/NBICreator-02b.png]]
-
-1. Under the "Post-Workflow" sub-menu you should select your external drive and rename it to whatever you like. IE: `banana`, `my_drive`, `imagr`...truly doesn't matter.
+1. Under the "Templates" drop-down select "Save As...", or make a new template if you have already created templates before.
 
   [[https://raw.githubusercontent.com/wiki/clburlison/imagr/img/NBICreator-03.png]]
 
+1. Name your template.
+
+  [[https://raw.githubusercontent.com/wiki/clburlison/imagr/img/NBICreator-04.png]]
+
+1. Under the "Debug" sub-menu, it is recommended to enable the "Make NetInstall images Read/Write" option and the "Include Console.app".
+
+  [[https://raw.githubusercontent.com/wiki/clburlison/imagr/img/NBICreator-05.png]]
+
+1. Under the "Imagr" sub-menu make sure and add your "Configuration URL". An example URL could be `file:///Volumes/Image Volume/imagr/imagr_config.plist`. This menu will also allow you to choose your Imagr version.
+
+  **Note:** NBICreator is making a NetInstall set so the Volume name will show up as "Image Volume" when booted from the drive. At this time, NBICreator has beta support for `file:///` type urls located [here](https://github.com/NBICreator/NBICreator/pull/21#issuecomment-210326391).
+
+  [[https://raw.githubusercontent.com/wiki/clburlison/imagr/img/NBICreator-06.png]]
+
+1. Under the "Post-Workflow" sub-menu you should select your external drive and rename it to whatever you like. IE: `banana`, `my_drive`, `imagr`...truly doesn't matter.
+
+  [[https://raw.githubusercontent.com/wiki/clburlison/imagr/img/NBICreator-07.png]]
+
 1. All other settings are optional, modify to your taste. Click "Build" button to start the creation process. NBICreator will make a valid NetInstall NBI and make your external drive bootable by restoring the NetInstall set. 
 
-1. After the build is complete, you need to fix the Imagr Configuration URL (reasoning in step 4):
-  
-  ```bash
-  open /Volumes/imagr/NetInstall.NetInstall.sparseimage
-  defaults write /Volumes/OS\ X\ Base\ System/Library/Preferences/com.grahamgilbert.Imagr serverurl "file:///Volumes/Image Volume/imagr/imagr_config.plist"
-  umount /Volumes/OS\ X\ Base\ System
-  ```
-  
-  **Note:** your url _will_ start with `file:///Volumes/Image Volume`, this is due to how the spareimage is mounted.
+  [[https://raw.githubusercontent.com/wiki/clburlison/imagr/img/NBICreator-08.png]]
 
 1. Copy necessary files to your external drive to make your drive self contained. Your external drive might look like below: 
 
