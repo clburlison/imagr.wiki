@@ -50,7 +50,7 @@ AutoImagrNBI is an **external** project please make sure and view the the [lates
   
   [[https://raw.githubusercontent.com/wiki/clburlison/imagr/img/AutoImagrNBI-05.png]]
 
-1. When your build is complete your "NetBoot.restorable.dmg" file can be restored to a external drive via Disk Utility or the `hdiutil` command line tool.
+1. When your build is complete your "NetBoot.restorable.dmg" file can be restored to a external drive via Disk Utility or via `asr` command line tool.
 
 1. Copy necessary files to your external drive to make your drive self contained. Your external drive might look like below:
 
