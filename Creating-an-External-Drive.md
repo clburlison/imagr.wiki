@@ -30,25 +30,25 @@ AutoImagrNBI is an **external** project please make sure and view the the [lates
 
 1. When you open AutoImagrNBI you will want to select an OS. This should be a clean restorable dmg, something from [AutoDMG](https://github.com/MagerValp/AutoDMG).
   
-  [[https://raw.githubusercontent.com/wiki/clburlison/imagr/img/AutoImagrNBI-01.png]]
+  [[https://github.com/clburlison/imagr/blob/allow_local_files/img/AutoImagrNBI-01.png]]
 
 1. Now you will want to either Download or manually select your Imagr.app.
   
-  [[https://raw.githubusercontent.com/wiki/clburlison/imagr/img/AutoImagrNBI-02.png]]
+  [[https://github.com/clburlison/imagr/blob/allow_local_files/img/AutoImagrNBI-02.png]]
 
 1. Now you need to input a local path to your imagr_config.plist. IE: `file:///Users/Shared/imagr/imagr_config.plist`. Once your URL has been typed make sure and click "enter".
   
   **Note:** This path can be relative to the external boot drive or an absolute path can be used.
   
-  [[https://raw.githubusercontent.com/wiki/clburlison/imagr/img/AutoImagrNBI-03.png]]
+  [[https://github.com/clburlison/imagr/blob/allow_local_files/img/AutoImagrNBI-03.png]]
 
 1. Click on the "Options" button in the lower left corner and navigate to the "Advanced" tab. Make sure the "Create A Restorable DMG" checkbox is enabled.
   
-  [[https://raw.githubusercontent.com/wiki/clburlison/imagr/img/AutoImagrNBI-04.png]]
+  [[https://github.com/clburlison/imagr/blob/allow_local_files/img/AutoImagrNBI-04.png]]
 
 1. All other settings are optional, modify to your taste. Click the "Build" button to start the creation process. You will need to enter your administrative credentials in the following popup.
   
-  [[https://raw.githubusercontent.com/wiki/clburlison/imagr/img/AutoImagrNBI-05.png]]
+  [[https://github.com/clburlison/imagr/blob/allow_local_files/img/AutoImagrNBI-05.png]]
 
 1. When your build is complete your "NetBoot.restorable.dmg" file can be restored to a external drive via Disk Utility or via `asr` command line tool.
 
@@ -84,37 +84,37 @@ NBICreator is an **external** project please make sure and view the the [latest 
 
 1. Select your source. 
 
-  [[https://raw.githubusercontent.com/wiki/clburlison/imagr/img/NBICreator-01.png]]
+  [[https://github.com/clburlison/imagr/blob/allow_local_files/img/NBICreator-01.png]]
 
 1. Under the "General" sub-menu, change the name of your NBI to "external_drive". We do this so we don't accidentally upload this NBI to a NetBoot server.
 
-  [[https://raw.githubusercontent.com/wiki/clburlison/imagr/img/NBICreator-02.png]]
+  [[https://github.com/clburlison/imagr/blob/allow_local_files/img/NBICreator-02.png]]
 
 1. Under the "Templates" drop-down select "Save As...", or make a new template if you have already created templates before.
 
-  [[https://raw.githubusercontent.com/wiki/clburlison/imagr/img/NBICreator-03.png]]
+  [[https://github.com/clburlison/imagr/blob/allow_local_files/img/NBICreator-03.png]]
 
 1. Name your template.
 
-  [[https://raw.githubusercontent.com/wiki/clburlison/imagr/img/NBICreator-04.png]]
+  [[https://github.com/clburlison/imagr/blob/allow_local_files/img/NBICreator-04.png]]
 
 1. Under the "Debug" sub-menu, it is recommended to enable the "Make NetInstall images Read/Write" option and the "Include Console.app".
 
-  [[https://raw.githubusercontent.com/wiki/clburlison/imagr/img/NBICreator-05.png]]
+  [[https://github.com/clburlison/imagr/blob/allow_local_files/img/NBICreator-05.png]]
 
-1. Under the "Imagr" sub-menu make sure and add your "Configuration URL". An example URL could be `file:///Volumes/Image Volume/imagr/imagr_config.plist`. This menu will also allow you to choose your Imagr version.
+1. Under the "Imagr" sub-menu make sure and add your "Configuration URL". An example URL could be `file:///Volumes/Image%20Volume/imagr/imagr_config.plist`. This menu will also allow you to choose your Imagr version.
 
-  **Note:** NBICreator is making a NetInstall set so the Volume name will show up as "Image Volume" when booted from the drive. At this time, NBICreator has beta support for `file:///` type urls located [here](https://github.com/NBICreator/NBICreator/pull/21#issuecomment-210326391).
+  **Note:** NBICreator is making a NetInstall set so the Volume name will show up as "Image%20Volume" when booted from the drive. At this time, NBICreator has beta support for `file:///` type urls located [here](https://github.com/NBICreator/NBICreator/pull/21#issuecomment-210326391).
 
-  [[https://raw.githubusercontent.com/wiki/clburlison/imagr/img/NBICreator-06.png]]
+  [[https://github.com/clburlison/imagr/blob/allow_local_files/img/NBICreator-06.png]]
 
-1. Under the "Post-Workflow" sub-menu you should select your external drive and rename it to whatever you like. IE: `banana`, `my_drive`, `imagr`...truly doesn't matter.
+1. Under the "Post-Workflow" sub-menu you should select your external drive and rename it to `Image Volume`.
 
-  [[https://raw.githubusercontent.com/wiki/clburlison/imagr/img/NBICreator-07.png]]
+  [[https://github.com/clburlison/imagr/blob/allow_local_files/img/NBICreator-07.png]]
 
 1. All other settings are optional, modify to your taste. Click the "Build" button to start the creation process. NBICreator will make a valid NetInstall NBI and make your external drive bootable by restoring the NetInstall set. 
 
-  [[https://raw.githubusercontent.com/wiki/clburlison/imagr/img/NBICreator-08.png]]
+  [[https://github.com/clburlison/imagr/blob/allow_local_files/img/NBICreator-08.png]]
 
 1. Copy necessary files to your external drive to make your drive self contained. Your external drive might look like below: 
 
@@ -236,13 +236,13 @@ Sample `imagr_config.plist` for NBICreator with your stored Imagr data stored in
             <key>type</key>
             <string>image</string>
             <key>url</key>
-            <string>file:///Volumes/Image Volume/imagr/images/osx_updated_160129-10.11.3-15D21.hfs.dmg</string>
+            <string>file:///Volumes/Image%20Volume/imagr/images/osx_updated_160129-10.11.3-15D21.hfs.dmg</string>
           </dict>
           <dict>
             <key>type</key>
             <string>package</string>
             <key>url</key>
-            <string>file:///Volumes/Image Volume/imagr/packages/admin_user.pkg</string>
+            <string>file:///Volumes/Image%20Volume/imagr/packages/admin_user.pkg</string>
             <key>first_boot</key>
             <true/>
           </dict>
@@ -250,7 +250,7 @@ Sample `imagr_config.plist` for NBICreator with your stored Imagr data stored in
             <key>type</key>
             <string>script</string>
             <key>url</key>
-            <string>file:///Volumes/Image Volume/imagr/scripts/my_awesome_script.sh</string>
+            <string>file:///Volumes/Image%20Volume/imagr/scripts/my_awesome_script.sh</string>
             <key>first_boot</key>
             <false/>
           </dict>
