@@ -8,7 +8,9 @@ It is a common request to have Imagr run without the need for a NetBoot or web s
 
 It is possible to create an external drive with both [AutoImagrNBI](https://macmule.com/projects/autoimagrnbi/) and [NBICreator](https://github.com/NBICreator/NBICreator). Steps for both projects will be below.
 
-**Note:** when using local file resources make sure the URL has the triple forward slash. IE: `file:///`
+**Special Notes:** 
+* When using local file resources make sure the URL has the triple forward slash. IE: `file:///`
+* Make sure and escape all spaces with `%20` this step is very important as Imagr passes some url resources to command line tools like `/usr/sbin/installer`.
 
 ## Table of Contents
 
@@ -28,7 +30,7 @@ AutoImagrNBI is an **external** project please make sure and view the the [lates
 
 1. Download [AutoImagrNBI](https://github.com/macmule/AutoImagrNBI/releases/latest).
 
-1. When you open AutoImagrNBI you will want to select an OS. This should be a clean restorable dmg, something from [AutoDMG](https://github.com/MagerValp/AutoDMG).
+1. When you open AutoImagrNBI you will want to select an OS. This should be a clean restorable dmg, like something from [AutoDMG](https://github.com/MagerValp/AutoDMG).
   
   [[https://github.com/clburlison/imagr/blob/allow_local_files/img/AutoImagrNBI-01.png]]
 
@@ -104,7 +106,7 @@ NBICreator is an **external** project please make sure and view the the [latest 
 
 1. Under the "Imagr" sub-menu make sure and add your "Configuration URL". An example URL could be `file:///Volumes/Image%20Volume/imagr/imagr_config.plist`. This menu will also allow you to choose your Imagr version.
 
-  **Note:** NBICreator is making a NetInstall set so the Volume name will show up as "Image%20Volume" when booted from the drive. At this time, NBICreator has beta support for `file:///` type urls located [here](https://github.com/NBICreator/NBICreator/pull/21#issuecomment-210326391).
+  **Note:** NBICreator is making a NetInstall set so the Volume name will show up as "Image Volume" when booted from the drive. At this time, NBICreator has beta support for `file:///` type urls located [here](https://github.com/NBICreator/NBICreator/pull/21#issuecomment-210326391).
 
   [[https://github.com/clburlison/imagr/blob/allow_local_files/img/NBICreator-06.png]]
 
